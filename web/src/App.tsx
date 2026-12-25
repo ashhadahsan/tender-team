@@ -113,6 +113,7 @@ function Home() {
         </div>
         <Specimen />
       </section>
+      {status === "none" && <p className="max-w-[65ch] border-t-2 border-ink pt-8 text-lg">This page only plays the recording. To check your own tenders against your own documents, <a className="font-semibold underline underline-offset-4" href="https://github.com/ashhadahsan/tender-team">get the project on GitHub</a>. It runs on your computer.</p>}
       {status !== null && status !== "none" && !ready && <Problem>There is no key for an AI model yet. Put one into the file .env and start the server again. The recording works without it.</Problem>}
       {ready && (
         <section className="grid gap-x-16 gap-y-10 border-t-2 border-ink pt-8 lg:grid-cols-2">

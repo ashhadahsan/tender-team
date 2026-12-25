@@ -2,13 +2,15 @@
 
 **A team of AI agents reads a public tender, checks every requirement against your company's documents, argues about it, and tells you if you can bid. You see the proof and decide.**
 
+**[Watch a recorded run in your browser](https://ashhadahsan.github.io/tender-team/#demo)**, half a minute, nothing to install.
+
 ![The decision, every requirement with its argument, and the proof next to it](docs/run.png)
 
 A German IT tender has 5 to 30 requirements, hidden in long texts. If you miss one, your offer is thrown out. In the picture, a checker said "met" because it added up the wrong columns. The critic calculated again: 690,000 euros on average, not the 700,000 the buyer wants. So the answer is no.
 
 ## Try it
 
-Without any key, you can watch a recorded run:
+This starts it on your computer:
 
 ```sh
 git clone https://github.com/ashhadahsan/tender-team && cd tender-team
@@ -16,7 +18,7 @@ npm --prefix web ci && npm --prefix web run build
 uv run uvicorn team.app:app
 ```
 
-Open http://127.0.0.1:8000 and press "Watch a recorded run". You need [uv](https://docs.astral.sh/uv/) and Node 24 or newer.
+Open http://127.0.0.1:8000. The recorded run also works there without a key. You need [uv](https://docs.astral.sh/uv/) and Node 24 or newer.
 
 For your own runs, copy `.env.example` to `.env`, put in a Google or OpenAI key, and start it with `uv run --env-file .env uvicorn team.app:app`. Then replace the files in `company/` with your own documents, as text files ending in `.md`.
 
@@ -88,5 +90,7 @@ uv run pytest && npm --prefix web test
 ```
 
 The tests need no key and no internet.
+
+The web page with the recording is the content of `web/dist` on the branch `gh-pages`.
 
 Tender data: © European Union, [TED](https://ted.europa.eu). The company "Muster Digital GmbH" is made up. Code: [MIT](LICENSE).
