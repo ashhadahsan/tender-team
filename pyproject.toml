@@ -1,0 +1,32 @@
+[project]
+name = "tender-team"
+version = "0.1.0"
+description = "A team of AI agents that reads EU public tenders and tells a company whether to bid, with proof"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = [
+  "fastapi",
+  "httpx",
+  "langchain",
+  "langchain-google-genai",
+  "langchain-openai",
+  "langgraph",
+  "langgraph-checkpoint-sqlite",
+  "mcp>=2",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.uv]
+package = false

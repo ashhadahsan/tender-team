@@ -1,0 +1,76 @@
+{
+ "number": "900871-2026",
+ "title": "Projektberatung IPM",
+ "buyer": "AOK Sachsen - Anhalt",
+ "city": "Magdeburg",
+ "text": "Leistungsgegenstand ist eine Rahmenvereinbarung zur Erbringung von Leistungen der Beratung und Projektleitung im Bereich Inputmanagement. Auf Basis der Rahmenvereinbarung können von der Auftraggeberin entsprechende Leistungen in Form von einzelnen Arbeitspaketen bedarfsorientiert abgerufen werden.",
+ "procedure": "restricted",
+ "cpv": [
+  "75000000",
+  "72224000",
+  "79421000"
+ ],
+ "value": 400000.0,
+ "currency": "EUR",
+ "lots": [
+  {
+   "id": "LOT-0001",
+   "title": "Projektberatung IPM",
+   "text": "- Begleitung der Projektleitung - Unterstützung bei der strategischen Weiterentwicklung und Harmonisierung der Inputmanagement-Projekte der Auftraggeberin - Ausbau / Wissenstransfer für das Projektteam der Auftraggeberin - Projektmanagement - Konzeption und Unterstützung der übergeordneten Transformation zum Servicemarktführer in der analogen und digitalen Welt - Konzeption, Durchführung, Moderation und Nachbereitung von Workshops - Sicherstellung der durchzuführenden Workshops mit entsprechenden qualifizierten Beratern - Konzeption und Umsetzung von Maßnahmen zur Befähigung von Mitarbeitern und Führungskräften zur besseren Kommunikation, Moderation und Aufbereitung von Inhalten - Unterstützung bei Querschnittsthemen z. B. Kommunikation und Stakeholdermanagement, Digitalisierung, Datenschutz- und Informationssicherheit - Durchführung von Prozessworkshops mittels insbesondere Wertstromanalysen, Prozess-Mapping, der SIPOC-Methode, Customer Journeys oder Employee Journeys - Konzeption, Durchführung und Nachbereitung von Design-Thinking Prozessen - Wissensaufbau über aktuelle Entwicklung und neue Trends im Bereich Inputmanagement, Dokumentenmanagement, end-to-end-Digitalisierung - Ergänzung weiterer Methoden für die Analyse und die Reorganisation von Geschäftsprozessen. Die beispielhaft aufgeführten Themen sind nicht abschließend. Eine Abrufverpflichtung der Auftraggeberin aus der Rahmenvereinbarung besteht nicht.",
+   "deadline": "2027-01-26 10:00",
+   "deadline_for": "request to take part",
+   "value": null,
+   "currency": "",
+   "duration": "2027-04-01 to 2029-03-31",
+   "criteria": [
+    {
+     "code": "slc-suit-reg-trade",
+     "kind": "Trade register",
+     "text": "Einfacher Auszug aus dem Handelsregister (bei Ende der Teilnahmefrist nicht älter als sechs Monate); ausländische Bewerber haben einen entsprechenden Ausdruck/Auszug aus dem Berufs- oder Handelsregister nach Maßgabe der Rechtsvorschriften des Staates, in dem sie ansässig sind, vorzulegen.",
+     "points": null
+    },
+    {
+     "code": "slc-stand-ins",
+     "kind": "Insurance",
+     "text": "Die Auftraggeberin fordert im Auftragsfall eine Betriebshaftpflichtversicherung mit einer Mindestdeckungssumme im Fall von Personen- und Sachschäden von 1,0 Mio. EUR je Schadensereignis sowie Vermögensschäden inklusive Verletzung von Datenschutzbestimmungen von 2,5 Mio. EUR je Schadensereignis. Auf die Eigenerklärung Gesamt wird verwiesen.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-staff-qual",
+     "kind": "Staff qualifications",
+     "text": "Mindestanforderungen: Für die Auftraggeberin ist ein Beraterteam vorzuhalten, welches über Erfahrungen im Rahmen von Digitalisierung, Prozessoptimierung, Personalmanagement und -entwicklung besteht und sich aus mindestens 4 Personen (2 Berater und 2 Projektleiter nach Maßgabe der Leistungsbeschreibung) zusammensetzt. Durch das Beraterteam sind mindestens die Qualifikationen / Skills - SAFe-Agilist und Scrum Master nachzuweisen. Werden durch das Beraterteam weitere Qualifikationen/ Skills gemäß Fragenkatalog Eignung Ziffer 6 abgedeckt, werden jeweils 5 Punkte - maximal 25 Punkte - vergeben.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-ref-services",
+     "kind": "References for similar services",
+     "text": "Der Bewerber/ Bieter hat mindestens 2 Referenzprojekte im Bereich Inputmanagement nachzuweisen. Diese werden hinsichtlich Branchenerfahrung und des Grades ihrer inhaltlichen Vergleichbarkeit mit den Handlungsfeldern der ausgeschriebenen Leistung bewertet. Die Zusammenarbeit mit dem jeweiligen Referenzkunden muss mindestens 25 Beratertage umfassen. Auf die Inhalte und Ausführungen in der \"Erklärung Referenzen\" wird verwiesen.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-staff-yrly-avg-mp",
+     "kind": "Number of staff",
+     "text": "Es ist die Anzahl der Mitarbeiter - unterteilt in festangestellte und freie Mitarbeiter - sowie die Anzahl der Mitarbeiter (festangestelt bzw. freie Mitarbeiter) im Bereich Beratung und Projektleitung Inputmanagement anzugeben. Auf den Fragenkatalog Eignung, Ziffer 3 und 4 wird verwiesen.",
+     "points": null
+    }
+   ],
+   "awards": [
+    {
+     "type": "quality",
+     "name": "Präsentation",
+     "text": "Bewertet werden die Lösungskonzepte zu den Aufgabenstellungen sowie die Präsentation der Lösungen anhand der Qualitätskriterien, wie sie über den Bewertungsbogen erhoben werden.",
+     "weight": 60.0,
+     "unit": "points"
+    },
+    {
+     "type": "price",
+     "name": "Angebotssumme",
+     "text": "Es ist die Höhe der Tagessätze für die in der Leistungsbeschreibung benannten Beratungstypen \"Projektleitung\" und \"Beratung\" anzugeben. Die Angebotssumme ergibt sich aus der Addition der beiden Tagessätze.",
+     "weight": 40.0,
+     "unit": "points"
+    }
+   ],
+   "documents": "https://www.dtvp.de/Satellite/notice/CXP4YRA46JN/documents"
+  }
+ ]
+}

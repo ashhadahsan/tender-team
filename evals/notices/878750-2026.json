@@ -1,0 +1,90 @@
+{
+ "number": "878750-2026",
+ "title": "Einführung eines Betriebsmittelinformations- und Workforce-Management-Systems (BIS+WFMS) für die Mainzer Netze GmbH",
+ "buyer": "Mainzer Netze GmbH",
+ "city": "Mainz",
+ "text": "Die Mainzer Netze betreiben als Verteilnetzbetreiber die Strom-, Gas- und Wassernetze im Versorgungsgebiet und sind für die sichere, zuverlässige und wirtschaftliche Bewirtschaftung der zugehörigen Betriebsmittel verantwortlich. Zur Unterstützung der operativen Instandhaltungsprozesse wird derzeit im Wesentlichen SAP-EAM bzw. SAP S/4HANA eingesetzt. Die bestehende Systemunterstützung erfüllt die Anforderungen des Netzbetriebs jedoch nur eingeschränkt. Insbesondere fehlen branchenspezifische Datenmodelle und Prozessvorlagen für die Belange eines Verteilnetzbetreibers. Fachliche, regulatorische und gesetzliche Anforderungen müssen daher mit hohem individuellem Anpassungs- und Pflegeaufwand umgesetzt werden. Darüber hinaus steht den Mitarbeitenden im Außendienst bislang keine durchgängige mobile Unterstützung für die Bearbeitung von Arbeitsaufträgen und Störungen zur Verfügung. Vor diesem Hintergrund beabsichtigen die Mainzer Netze die Einführung eines integrierten Betriebsmittelinformations- und Workforcemanagementsystems (nachfolgend „BIS+WFMS“). Ziel ist die durchgängige Digitalisierung, Mobilisierung und Optimierung der operativen Netzbetriebs- und Instandhaltungsprozesse sowie der Aufbau einer integrierten Informationsplattform für die hierfür erforderlichen Betriebsmitteldaten. Ein besonderer Schwerpunkt liegt auf der durchgängigen mobilen Unterstützung der Mitarbeitenden im Außendienst, sodass alle wesentlichen Arbeitsabläufe medienbruchfrei vom Innendienst bis zur Bearbeitung vor Ort digital abgebildet werden können. Dabei muss das BIS+WFMS die führende Datenhaltung für ausgewählte Betriebsmittelklassen übernehmen und gleichzeitig eine integrierte Sicht auf Betriebsmittelinformationen aus verschiedenen Quellsystemen (primär GIS und SAP) ermöglichen. Neben der Abbildung der operativen Prozesse muss die Lösung eine vollständige, strukturierte und historisierte Dokumentation von Maßnahmen, Zustandsinformationen, Mängeln und Störungen über den gesamten Lebenszyklus der Betriebsmittel ermöglichen. Die so entstehenden Informationen müssen darüber hinaus als Datengrundlage für weiterführende Prozesse des strategischen Assetmanagements bereitgestellt werden. Die Abbildung strategischer Assetmanagement-Prozesse selbst ist jedoch ausdrücklich nicht Bestandteil des Vorhabens.",
+ "procedure": "neg-w-call",
+ "cpv": [
+  "72263000",
+  "48000000",
+  "72262000",
+  "72268000"
+ ],
+ "value": null,
+ "currency": "",
+ "lots": [
+  {
+   "id": "LOT-0001",
+   "title": "Einführung eines Betriebsmittelinformations- und Workforce-Management-Systems (BIS+WFMS) für die Mainzer Netze GmbH",
+   "text": "Die Mainzer Netze betreiben als Verteilnetzbetreiber die Strom-, Gas- und Wassernetze im Versorgungsgebiet und sind für die sichere, zuverlässige und wirtschaftliche Bewirtschaftung der zugehörigen Betriebsmittel verantwortlich. Zur Unterstützung der operativen Instandhaltungsprozesse wird derzeit im Wesentlichen SAP-EAM bzw. SAP S/4HANA eingesetzt. Die bestehende Systemunterstützung erfüllt die Anforderungen des Netzbetriebs jedoch nur eingeschränkt. Insbesondere fehlen branchenspezifische Datenmodelle und Prozessvorlagen für die Belange eines Verteilnetzbetreibers. Fachliche, regulatorische und gesetzliche Anforderungen müssen daher mit hohem individuellem Anpassungs- und Pflegeaufwand umgesetzt werden. Darüber hinaus steht den Mitarbeitenden im Außendienst bislang keine durchgängige mobile Unterstützung für die Bearbeitung von Arbeitsaufträgen und Störungen zur Verfügung. Vor diesem Hintergrund beabsichtigen die Mainzer Netze die Einführung eines integrierten Betriebsmittelinformations- und Workforcemanagementsystems (nachfolgend „BIS+WFMS“). Ziel ist die durchgängige Digitalisierung, Mobilisierung und Optimierung der operativen Netzbetriebs- und Instandhaltungsprozesse sowie der Aufbau einer integrierten Informationsplattform für die hierfür erforderlichen Betriebsmitteldaten. Ein besonderer Schwerpunkt liegt auf der durchgängigen mobilen Unterstützung der Mitarbeitenden im Außendienst, sodass alle wesentlichen Arbeitsabläufe medienbruchfrei vom Innendienst bis zur Bearbeitung vor Ort digital abgebildet werden können. Dabei muss das BIS+WFMS die führende Datenhaltung für ausgewählte Betriebsmittelklassen übernehmen und gleichzeitig eine integrierte Sicht auf Betriebsmittelinformationen aus verschiedenen Quellsystemen (primär GIS und SAP) ermöglichen. Neben der Abbildung der operativen Prozesse muss die Lösung eine vollständige, strukturierte und historisierte Dokumentation von Maßnahmen, Zustandsinformationen, Mängeln und Störungen über den gesamten Lebenszyklus der Betriebsmittel ermöglichen. Die so entstehenden Informationen müssen darüber hinaus als Datengrundlage für weiterführende Prozesse des strategischen Assetmanagements bereitgestellt werden. Die Abbildung strategischer Assetmanagement-Prozesse selbst ist jedoch ausdrücklich nicht Bestandteil des Vorhabens.",
+   "deadline": "2027-01-22 12:00",
+   "deadline_for": "request to take part",
+   "value": null,
+   "currency": "",
+   "duration": "",
+   "criteria": [
+    {
+     "code": "slc-suit-reg-prof",
+     "kind": "Professional register",
+     "text": "Eigenerklärungen der persönlichen Lage und Befähigung zur Berufsausübung (TW02.05)",
+     "points": null
+    },
+    {
+     "code": "slc-stand-to-avg",
+     "kind": "Average turnover",
+     "text": "Die Eigenerklärung (TW02.07) der Umsatzzahlen der drei vergangenen abgeschlossenen Geschäftsjahre, jeweils getrennt nach Gesamtumsatz und Umsatz bezogen auf Leistungen, die mit der ausgeschriebenen Leistung vergleichbar sind (Einführung, Anpassung und Betreuung von Softwarelösungen im Bereich Betriebsmittelinformations- und Workforce Management-System (BIS+WFMS Mindestanforderung: In jedem der drei vergangenen abgeschlossenen Geschäftsjahre ein Gesamtjahresumsatz von mindestens 1.500.000,00 EUR (netto) sowie ein Jahresumsatz aus vergleichbaren Leistungen von mindestens 750.000,00 EUR (netto).",
+     "points": null
+    },
+    {
+     "code": "slc-stand-ins",
+     "kind": "Insurance",
+     "text": "Eine Eigenerklärung (TW02.07), dass eine bestehende Betriebshaftpflichtversicherung vorhanden ist, oder diese im Falle der Mitteilung über die beabsichtigte Zuschlagserteilung durch den Auftraggeber bis zur Auftragserteilung abgeschlossen und nachgewiesen wird. Mindestanforderung: Es sind mindestens folgende Deckungssummen pro Schadensfall vereinbart: • Sachschäden EUR 1.000.000,00 • Personenschäden EUR 10.000.000,00 • Vermögensschäden EUR 10.000.000,00 Die Jahreshöchstleistung muss für jede der vorgenannten Schadensarten mindestens das Zweifache der jeweils geforderten Deckungssumme je Schadensfall betragen (zweifache Maximierung). Es wird weiter erklärt, dass der vorgenannte Versicherungsschutz während der gesamten Vertragsdauer uneingeschränkt aufrechterhalten wird und alle Prämien frist-gerecht gezahlt werden. Der Nachweis des Bestehens der Versicherung wird jährlich bzw. mit dem Ablauf einer Versicherung gemäß der Bestätigung erbracht werden.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-staff-yrly-avg-mp",
+     "kind": "Number of staff",
+     "text": "Eine Eigenerklärung (TW02.08) der Mitarbeiteranzahl der drei vergangenen abgeschlossenen Geschäftsjahre. Mindestanforderung: Der Bewerber verfügt in jedem der drei vergangenen abgeschlossenen Geschäftsjahre über eine durchschnittliche Beschäftigtenzahl von mindestens 30 Mitarbeiterinnen und Mitarbeitern.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-qual-inst",
+     "kind": "Quality control",
+     "text": "Ein gültiges Zertifikat nach DIN EN ISO/IEC 27001 (Informationssicherheits-Managementsystem, ISMS) oder eine vergleichbare Bescheinigung. Der Geltungsbereich (Scope) des Zertifikats muss die für die Erbringung der ausgeschriebenen Leistung maß-geblichen Unternehmensteile (Softwareentwicklung, Bereitstellung und Anwendungsbetreuung der angebotenen Lösung) abdecken.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-ref-services",
+     "kind": "References for similar services",
+     "text": "Benennung von Referenzen im Formular TW02.09. Vorzulegen sind mindestens drei (3) vergleichbare Einzelreferenzen. Eine Deckelung nach oben besteht nicht. Für jede Referenz ist das Formular TW02.09 vollständig auszufüllen. Werden mehr Referenzen eingereicht, als das Formular vorsieht, ist das Formular entsprechend zu vervielfältigen. Der Leistungsabschluss (Produktivsetzung/Go-Live) muss zwischen dem 01.01.2022 und dem Tag der Abgabefrist des Teilnahmeantrags liegen. Referenzen aus einem laufenden Projekt sind zulässig, sofern das Referenzsystem zum Zeitpunkt der Abgabe des Teilnahmeantrags seit mindestens zwölf (12) Monaten im Produktivbetrieb ist. Vergleichbarkeit der Referenzen: Eine Referenz gilt als vergleichbar, wenn sie die Einführung eines Betriebsmittelinforma-tions- und Workforce-Management-System (BIS+WFMS) zum Gegenstand hat. Mindestanforderungen: Über die Gesamtheit der eingereichten vergleichbaren Referenzen muss jedes der nach-folgenden Merkmale mindestens einmal nachgewiesen werden. Ein Merkmal wird nur be-rücksichtigt, wenn die betreffende Referenz die Einführung eines Betriebsmittelinforma-tions- und Workforce-Management-System (BIS+WFMS) zum Gegenstand hat. Nachwei-se aus anderen, nicht vergleichbaren Projekten werden nicht berücksichtigt. Die Merkmale dürfen durch unterschiedliche vergleichbare Referenzen abgedeckt wer-den; eine einzelne Referenz kann auch mehrere Merkmale abdecken. Es ist nicht erfor-derlich, dass sämtliche Merkmale kumulativ in einer einzigen Referenz vorliegen: o mindestens eine Referenz betrifft die Einführung Betriebsmittelinformations- und Workforce-Management-System (BIS+WFMS) mit einem produktiven Einsatz von mindestens 50 Anwendern; o mindestens eine Referenz betrifft ein Betriebsmittelinformations- und Workforce-Management-System (BIS+WFMS), das bei einem Verteilnetzbetreiber produktiv eingesetzt wird; o mindestens eine Referenz weist nach, dass in dem Betriebsmittelinformations- und Workforce-Management-System (BIS+WFMS) mindestens 30 Betriebsmitteltypen und 500.000 Betriebsmittelinstanzen verwaltet werden; o mindestens eine Referenz weist nach, dass über das Betriebsmittelinformations- und Workforce-Management-System (BIS+WFMS) mindestens 30.000 Aufträge bzw. Vorgänge pro Jahr abgewickelt werden; o mindestens eine Referenz weist die produktive Anbindung des angebotenen Sys-tems an ein geografisches Informationssystem (GIS) über eine bidirektionale Schnittstelle nach; o mindestens eine Referenz weist die produktive Anbindung des angebotenen Sys-tems an ein ERP-System (Auftragswesen, Zeit- und/oder Materialbewirtschaftung) über eine bidirektionale Schnittstelle nach; o mindestens eine Referenz weist den produktiven Einsatz einer Mobile Client nach. Beabsichtigt ist, aus dem Teilnahmewettbewerb höchstens fünf (5) Bewerber zur Angebotsphase zuzulassen. Erfüllen mehr als fünf Bewerber die vorstehenden Eignungsanforderungen (Ziff. 4.1.1 bis 4.1.7), begrenzt der Auftraggeber die Zahl der zur Angebotsabgabe aufgeforderten Bewerber gemäß § 45 Abs. 3 SektVO auf fünf. Die Auswahl erfolgt anhand der Gesamtzahl der nachgewiesenen vergleichbaren Referenzen. Berücksichtigt werden sämtliche im Formular TW02.09 belegten Referenzen, die die in Ziffer 4.1.5 festgelegten Anforderungen an die Vergleichbarkeit und die dort genannten zeitlichen Vorgaben erfüllen. Dies umfasst auch die zum Nachweis der Mindestreferenzanzahl eingereichten Referen-zen. Für die Berücksichtigung einer einzelnen Referenz bei der Auswahl ist nicht erforderlich, dass diese eines oder mehrere der in Ziffer 4.1.5 unter „Mindestanforderungen“ aufgeführten zusätzli-chen Merkmale erfüllt. Diese Merkmale müssen jedoch als Voraussetzung der Eignung über die Gesamtheit der eingereichten Referenzen nachgewiesen sein. Jede berücksichtigungsfähige Referenz zählt einmal. Die Anzahl der durch sie abgedeckten zusätzlichen Merkmale führt zu keiner höheren Gewichtung. In die Angebotsphase werden diejenigen fünf geeigneten Bewerber zugelassen, die die höchste Anzahl berücksichtigungsfähiger Referenzen nachweisen. Bei Bewerbern mit gleicher Anzahl vergleichbarer Referenzen auf Rang 5 entscheidet das Los. Der Auftraggeber behält sich vor, das Verfahren auch mit weniger als fünf Bewerbern fortzuset-zen, sofern die Zahl der geeigneten Bewerber geringer ist.",
+     "points": null
+    }
+   ],
+   "awards": [
+    {
+     "type": "price",
+     "name": "price",
+     "text": "Bewertungsgrundlage ist der vom Bieter im Preisblatt (Anhang A12) angegebene Gesamtwertungspreis (netto)",
+     "weight": null,
+     "unit": ""
+    },
+    {
+     "type": "quality",
+     "name": "quality",
+     "text": "5.3.2 Zuschlagskriterium \"Erfüllungsgrad Soll-Kriterien\" (30 Punkte) Bewertungsgegenstand ist der Erfüllungsgrad der Soll-Kriterien nach dem in Ziff. 5.2 dieser Bewerbungsbedingungen näher beschriebenen Anforderungskatalog (Anhang A03). Die Definitionen der Muss- und Soll-Kriterien sowie der Angaben des Bieters (Ja/Nein und Art der Erfüllung) ergeben sich aus Ziff. 5.2. der Bewerbungsbedingungen",
+     "weight": null,
+     "unit": ""
+    },
+    {
+     "type": "quality",
+     "name": "quality",
+     "text": "Zuschlagskriterium \"Konzepte\" (30 Punkte) Der Bieter reicht mit dem Angebot fünf eigenständige Einzelkonzepte ein. Jedes Einzelkonzept wird gesondert bewertet. Bewertet wird ausschließlich die bieterspezifische, konzeptionelle und organisatorische Ausgestaltung, also die Frage, wie der Bieter die jeweilige Leistung methodisch, organisatorisch und im Ablauf umsetzt. Ob eine bestimmte Funktion oder Eigenschaft in der an-gebotenen Software vorhanden ist, wird abschließend über die Muss- und Soll-Kriterien des An-forderungskatalogs geprüft (Ziff. 5.3.2). Eine Doppelbewertung desselben Sachverhalts findet nicht statt. Die mit dem Angebot eingereichten Einzelkonzepte werden Bestandteil des mit dem Auftragnehmer abzuschließenden Vertrags; der Auftragnehmer ist an die darin beschriebene Vor-gehensweise gebunden.",
+     "weight": null,
+     "unit": ""
+    }
+   ],
+   "documents": "https://www.subreport.de/E65639166"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "number": "880828-2026",
+ "title": "Anwendungsoptimierung des Projektinformationssystems PRORA",
+ "buyer": "Bundesministerium für Verkehr",
+ "city": "Berlin",
+ "text": "Anwendungsoptimierung des Projektinformationssystems PRORA",
+ "procedure": "open",
+ "cpv": [
+  "72212000",
+  "48614000"
+ ],
+ "value": null,
+ "currency": "",
+ "lots": [
+  {
+   "id": "LOT-0001",
+   "title": "Anwendungsoptimierung des Projektinformationssystems PRORA",
+   "text": "Die Gesamtleistung untergliedert sich in folgende Arbeitspakete (AP): In AP 1 ist die strukturell-funktionale Umgestaltung der webbasierten Anwendung PRORA mit dem Ziel der übersichtlichen Darstellung der relevanten Inhalte und der funktionalen Optimierung vorgesehen. Die strukturell-funktionale Umgestaltung der Anwendung zieht Anpassungen und Erweiterungen im Datenmodell nach sich, die in AP 2 umgesetzt werden sollen. Ein optisches Re-Design der Benutzeroberfläche soll entsprechend des Styleguides der Bundesregierung in AP 3 umgesetzt werden. Darüber hinaus ist in PRORA das Berichtswesen so zu optimieren, dass die Projektinformationen in Form von vordefinierten Formatvorlagen und als Excel-Tabelle ausgegeben werden können (AP 4). Die initiale Versorgung der optimierten Anwendung PRORA mit Inhalten erfolgt durch Migration von Daten aus dem Alt-System PRORA sowie Import tabellarisch vorliegender Daten (AP 5). Für Einzelfragen, die sich im Zusammenhang mit der Bearbeitung der Arbeitspakete 1 - 5 ergeben, ist in AP 6 auf Abruf eine tiefergehende Bearbeitung vorgesehen (Bedarfsposition). Um die Funktionsfähigkeit, Sicherheit und Aktualität einer maßgeschneiderten Anwendung sicherzustellen, schließt sich an die Anwendungsoptimierung die Wartung und Pflege PRORAs an (AP 7). Die Leistungen sind ortsunabhängig, d. h. grundsätzlich remote beim AN, jedoch innerhalb des Gebiets der Bundesrepublik Deutschland zu erbringen. Die Details sind den Vergabeunterlagen zu entnehmen.",
+   "deadline": "2027-01-28 10:00",
+   "deadline_for": "offer",
+   "value": null,
+   "currency": "",
+   "duration": "21 months",
+   "criteria": [
+    {
+     "code": "slc-suit-reg-trade",
+     "kind": "Trade register",
+     "text": "1. Nachweis des Nichtvorliegens von Ausschlussgründen des Bieters (Unternehmen) - Nachweis des Nichtvorliegens von Ausschlussgründen des Bieters (Unternehmen) https://www.gesetze-im-internet.de/gwb/__123.html https://www.gesetze-im-internet.de/gwb/__124.html https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02014R0833-20250521 Abgabe einer entsprechenden Eigenerklärung pro Wirtschaftsteilnehmer (auch von Unterauftragnehmern oder den einzelnen Mitgliedern einer Bewerber-/Bietergemeinschaft) (Formblatt F1) und Abgabe einer Eigenerklärung in Hinblick auf das Vorliegen des Sanktionstatbestandes des Artikel 5k der VO (EU) 833/2014 und des Artikel 2 der VO Nr. 269/2014 (EU) (Formblatt F Sanktion_RUS)",
+     "points": null
+    },
+    {
+     "code": "slc-stand-ins",
+     "kind": "Insurance",
+     "text": "2.1 Betriebs-/Berufshaftpflichtversicherung - Abgabe einer Eigenerklärung des Bieters (im Falle der Eignungsleihe des hierfür benannten anderen Unternehmens), dass eine entsprechende Versicherung vorhanden ist/ im Auftragsfall abgeschlossen/ wird und diese während der gesamten Vertragslaufzeit aufrecht erhalten wird (Formblatt F-EK2.1). Sofern der Bieter dem haushaltsrechtlichen Grundsatz der Selbstversicherung unterliegt ist der Abschluss einer entsprechenden Versicherung nicht erforderlich. Es ist eine entsprechende Erklärung abzugeben und ein Nachweis dem Angebot beizufügen. Mindestanforderungen: Die Betriebs-/Berufshaftpflichtversicherung hat mindestens die nachstehenden Schäden mit folgenden Mindestversicherungssummen 1-fach maximiert abzudecken: - Für Personen- und Sachschäden mindestens 3.000.000 EUR pauschal - Für Vermögensschäden mindestens 100.000 EUR",
+     "points": null
+    },
+    {
+     "code": "slc-stand-to-spec",
+     "kind": "Turnover in this field",
+     "text": "2.2 Nachweis eines Mindestjahresumsatzes, einschließlich eines Mindestjahresumsatzes in dem Tätigkeitsbereich des Auftrags aus den vergangenen drei Jahren - Abgabe einer entsprechenden Eigenerklärung des Bieters (im Falle der Eignungsleihe des hierfür benannten anderen Unternehmens), über den Gesamtjahresumsatz sowie den Umsatz im Bereich der Softwareentwicklung inklusive Wartung und Pflege für die vergangenen drei Jahre (Formblatt F-EK 2.2) sofern diese Angaben verfügbar sind. Mindestanforderung: Gefordert wird ein Jahresmindestumsatz im Bereich der Softwareentwicklung inklusive Wartung und Pflege in Höhe von mindestens 350.000 EUR netto/Jahr in den letzten drei abgeschlossenen Geschäftsjahren.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-ref-services",
+     "kind": "References for similar services",
+     "text": "3.1 Entwicklung von Webanwendungen auf der Grundlage von Datenbanken - Geeignete Referenzen über früher ausgeführte Aufträge der in den letzten Jahren erbrachten wesentlichen Leistungen, die mit Bezug auf die ausgeschriebenen Leistungen, Aufschluss über die technische und berufliche Leistungsfähigkeit des Bieters geben. Bereich/ Themenschwerpunkt: Entwicklung von Webanwendungen auf der Grundlage von Datenbanken Der AG berücksichtigt Referenzen aus den letzten 5 Jahren. Gefordert werden Referenzen, aus denen Erfahrungen und Kenntnisse ersichtlich werden, die für die Bearbeitung der ausgeschriebenen Leistung wesentlich/ relevant sind und in Komplexität und Schwierigkeitsgrad dem Leistungsgegenstand ähneln. Dabei gelten zusätzlich folgende Mindestanforderungen an die anzugebenden Referenzen: Es sind mindestens 2 Referenzprojekte im Bereich der Entwicklung von Webanwendungen auf der Grundlage von Datenbanken vorzulegen, die Erfahrungen in den nachfolgenden Teilbereichen belegen: a) Entwicklung von Software (Individualsoftware) im Kontext von Finanzierungsplanungen oder Projektinformationssystemen mit einem Auftragsvolumen von mindestens 200.000 EUR netto. b) Wartung und Pflege einer Individualsoftware mit einer Laufzeit von mindestens einem Jahr Die Mindestanforderungen sind insgesamt zu erfüllen. Mindestens ein Referenzprojekt muss vollständig abgeschlossen sein. Zu jeder Referenz (Referenzprojekt) sind folgende Angaben zu machen (Formblatt F-EK3.1): - Kurztitel des Referenzprojektes - Name des Unternehmens, das die Referenz vorlegt - Auftraggeber (AG), mit Angabe der Organisationseinheit/ Fachbereich - Leistungszeitraum (Monat/ Jahr) - Gesamtvolumen-/ Teilvolumen des Referenzprojektes (in Euro/ Anz. Personentagen) - Beschreibung des Referenzprojektes (Beschreiben Sie bitte kurz und prägnant den Projektinhalt, die Projektziele, die durchgeführten Leistungen und die erzielten Ergebnisse) - Vergleichbarkeit des Referenzprojektes/ Projektinhaltes mit dem Ausschreibungsgegenstand gemäß Leistungsbeschreibung (Bitte erläutern Sie, warum dieses Referenzprojekt aus Ihrer Sicht Erfahrungen belegt, die für die Erbringung der ausgeschriebenen Leistung relevant sind. Gehen Sie dabei auf die beschriebenen Leistungen/Tätigkeiten ein.)",
+     "points": null
+    },
+    {
+     "code": "slc-abil-ref-services",
+     "kind": "References for similar services",
+     "text": "3.2 Datenverarbeitung im Zusammenhang mit strategischen Straßennetzplanungen oder -programmen - Geeignete Referenzen über früher ausgeführte Aufträge der in den letzten Jahren erbrachten wesentlichen Leistungen, die mit Bezug auf die ausgeschriebenen Leistungen, Aufschluss über die technische und berufliche Leistungsfähigkeit des Bieters geben. Bereich/ Themenschwerpunkt: Datenverarbeitung im Zusammenhang mit strategischen Straßennetzplanungen oder -programmen Der AG berücksichtigt Referenzen aus den letzten 7 Jahren. Gefordert werden Referenzen, aus denen Erfahrungen und Kenntnisse ersichtlich werden, die für die Bearbeitung der ausgeschriebenen Leistung wesentlich/relevant sind und in Komplexität und Schwierigkeitsgrad dem Leistungsgegenstand ähneln. Dabei gelten zusätzlich folgende Mindestanforderungen an die anzugebenden Referenzen: Es ist mindestens 1 Referenzprojekt nachzuweisen, das Erfahrungen im Bereich - der Datenverarbeitung im Zusammenhang mit strategischen Straßennetzplanungen oder -programmen belegt. Dies kann z. B. erfolgen durch die Mitwirkung bei der Aufstellung eines strategischen Straßenbauplanes oder -programmes bzw. Verkehrswegeplanes oder -programmes u. a. für den Verkehrsträger Straße (auch Finanzierungsprogramme) oder die Datenverarbeitung auf Grundlage einer strategischen Straßennetzplanung oder -programmes (z. B. ein Projektinformationssystem). Zu jeder Referenz (Referenzprojekt) sind folgende Angaben zu machen (Formblatt F-EK3.2): - Kurztitel des Referenzprojektes - Name des Unternehmens, das die Referenz vorlegt - Auftraggeber (AG), mit Angabe der Organisationseinheit/ Fachbereich - Leistungszeitraum (Monat/ Jahr) - Gesamtvolumen-/ Teilvolumen des Referenzprojektes (in Euro netto / Anz. Personentagen) - Beschreibung des Referenzprojektes (Beschreiben Sie bitte kurz und prägnant den Projektinhalt, die Projektziele, die durchgeführten Leistungen und die erzielten Ergebnisse) - Vergleichbarkeit des Referenzprojektes/Projektinhaltes mit dem Ausschreibungsgegenstand gemäß Leistungsbeschreibung (Bitte erläutern Sie, warum dieses Referenzprojekt aus Ihrer Sicht Erfahrungen belegt, die für die Erbringung der ausgeschriebenen Leistung relevant sind. Gehen Sie dabei auf die beschriebenen Leistungen/Tätigkeiten ein.)",
+     "points": null
+    },
+    {
+     "code": "slc-sec-inf",
+     "kind": "Information security",
+     "text": "3.3 Maßnahmen zur Qualitätssicherung/ Nachweis über die Einhaltung des IT-Grundschutzes - Nachweis, dass der IT-Grundschutz eingehalten wird (siehe: https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html) Gefordert wird eine Eigenerklärung des Bieters.",
+     "points": null
+    }
+   ],
+   "awards": [],
+   "documents": "https://evergabe.bundesverkehrsverwaltung.de/VMPSatellite/notice/CXWSYYDDY4LVS6FP/documents"
+  }
+ ]
+}

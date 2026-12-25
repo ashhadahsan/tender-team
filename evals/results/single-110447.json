@@ -1,0 +1,703 @@
+{
+ "name": "single",
+ "folder": "messy",
+ "worker": "google_genai:gemini-3.8-flash",
+ "critic": "google_genai:gemini-4-hydrogen",
+ "usd": 0.8488964999999999,
+ "answers": {
+  "Q1": {
+   "verdict": "met",
+   "reason": "The company is registered in the commercial register under HRB 00000 at Amtsgericht Kassel, with the entry confirmed active as of 30.06.2026.",
+   "proofs": [
+    {
+     "file": "handelsregister.md",
+     "quote": "- Amtsgericht Kassel, HRB 00000 (erfunden)"
+    },
+    {
+     "file": "handelsregister.md",
+     "quote": "- Eintragung aktiv, keine Löschung vermerkt"
+    }
+   ],
+   "fix": "",
+   "id": "Q1",
+   "settled": true
+  },
+  "Q2": {
+   "verdict": "met",
+   "reason": "The company signed a declaration on 01.12.2026 confirming that no exclusion grounds exist under § 123 GWB, which covers these criminal offenses.",
+   "proofs": [
+    {
+     "file": "erklaerungen.md",
+     "quote": "- Keine Ausschlussgründe nach §§ 123 und 124 GWB, unterschrieben am 01.12.2026"
+    }
+   ],
+   "fix": "",
+   "id": "Q2",
+   "settled": true
+  },
+  "Q3": {
+   "verdict": "not_met",
+   "reason": "The declaration covering § 21 AEntG, § 98c AufenthG, § 19 MiLoG, § 21 SchwarzArbG, and § 22 LkSG exists only as an unsigned draft.",
+   "proofs": [
+    {
+     "file": "entwurf_erklaerungen_januar.md",
+     "quote": "# Entwürfe, nicht unterschrieben"
+    },
+    {
+     "file": "entwurf_erklaerungen_januar.md",
+     "quote": "- Keine Ausschlussgründe nach § 21 AEntG, § 98c AufenthG, § 19 MiLoG, § 21 SchwarzArbG, § 22 LkSG"
+    }
+   ],
+   "fix": "Sign and submit the drafted declaration on the absence of exclusion grounds under § 21 AEntG, § 98c AufenthG, § 19 MiLoG, § 21 SchwarzArbG, and § 22 LkSG before the deadline.",
+   "id": "Q3",
+   "settled": true
+  },
+  "Q4": {
+   "verdict": "met",
+   "reason": "The company employed 11 permanent specialists in 2023, 12 in 2024, and 14 in 2025, which results in an annual average of 12.33 heads.",
+   "proofs": [
+    {
+     "file": "personal.md",
+     "quote": "| 2023 | 24 | 11 | 9,6 | 5 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2024 | 27 | 12 | 10,4 | 4 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2025 | 31 | 14 | 12,1 | 3 |"
+    }
+   ],
+   "fix": "",
+   "id": "Q4",
+   "settled": true
+  },
+  "Q5": {
+   "verdict": "met",
+   "reason": "The current insurance policy covers 5,000,000 euros for personal injury, maximized twice per year, which exceeds the required 3,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "Versicherungsbestätigung vom 12.01.2026, Vertrag läuft bis 31.12.2027."
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q5",
+   "settled": true
+  },
+  "Q6": {
+   "verdict": "met",
+   "reason": "The current insurance policy covers 5,000,000 euros for property damage, maximized twice per year, which exceeds the required 3,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "Versicherungsbestätigung vom 12.01.2026, Vertrag läuft bis 31.12.2027."
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Sachschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q6",
+   "settled": true
+  },
+  "Q7": {
+   "verdict": "not_met",
+   "reason": "The current insurance coverage for financial loss is only 2,000,000 euros twice per year instead of the required 3,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "Versicherungsbestätigung vom 12.01.2026, Vertrag läuft bis 31.12.2027."
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Vermögensschäden, auch aus Verletzung des Datenschutzes | 2.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "Der Versicherer hat am 03.11.2026 schriftlich zugesagt, die Deckung für Vermögensschäden im Auftragsfall innerhalb von zwei Wochen auf 3.000.000 Euro zu erhöhen."
+    }
+   ],
+   "fix": "Request the insurer to increase the coverage for financial loss to at least 3,000,000 euros twice per year immediately and obtain the updated insurance certificate.",
+   "id": "Q7",
+   "settled": true
+  },
+  "Q8": {
+   "verdict": "not_met",
+   "reason": "The commercial register extract was retrieved on 2026-06-30, which is more than six months prior to the deadline of 2027-01-21.",
+   "proofs": [
+    {
+     "file": "handelsregister.md",
+     "quote": "- Abruf des Auszugs: 30.06.2026"
+    },
+    {
+     "file": "handelsregister_antrag.md",
+     "quote": "Neuer Handelsregisterauszug soll im Januar 2027 abgerufen werden. Noch nicht erledigt."
+    }
+   ],
+   "fix": "Retrieve a new commercial register extract in January 2027 before the submission deadline.",
+   "id": "Q8",
+   "settled": true
+  },
+  "Q9": {
+   "verdict": "met",
+   "reason": "A signed self-declaration confirming no connection to Russia under Art. 5k of Regulation (EU) No. 833/2014 was signed on 2026-12-01.",
+   "proofs": [
+    {
+     "file": "erklaerungen.md",
+     "quote": "- Kein Russland-Bezug nach Art. 5k der Verordnung (EU) Nr. 833/2014, unterschrieben am 01.12.2026"
+    }
+   ],
+   "fix": "",
+   "id": "Q9",
+   "settled": true
+  },
+  "Q10": {
+   "verdict": "not_met",
+   "reason": "The average turnover with mobile software platforms in the last three completed financial years (2023–2025) was 690,000 euros net, which is below the required 700,000 euros net.",
+   "proofs": [
+    {
+     "file": "umsatz.md",
+     "quote": "| 2023 | 3.120.000 Euro | 520.000 Euro | 410.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2024 | 3.640.000 Euro | 690.000 Euro | 880.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2025 | 4.210.000 Euro | 860.000 Euro | 1.350.000 Euro |"
+    }
+   ],
+   "fix": "",
+   "id": "Q10",
+   "settled": true
+  },
+  "Q11": {
+   "verdict": "missing",
+   "reason": "There are no references documented that demonstrate development using Dual-Track Scrum, 12 months of maintenance and productive operation, or modular architecture per form A.13.",
+   "proofs": [],
+   "fix": "",
+   "id": "Q11",
+   "settled": true
+  },
+  "Q12": {
+   "verdict": "met",
+   "reason": "Reference R2 was completed with 720 person-days and 655,000 euros net, providing passenger information in real time and route planning.",
+   "proofs": [
+    {
+     "file": "referenzen.md",
+     "quote": "## R2 Fahrgast-App für Verkehrsbetriebe Musterland"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "- Umfang: 720 Personentage, 655.000 Euro netto"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "- App für iOS und Android mit Fahrgastinformation in Echtzeit und Routenplanung"
+    }
+   ],
+   "fix": "",
+   "id": "Q12",
+   "settled": true
+  },
+  "Q13": {
+   "verdict": "met",
+   "reason": "Reference R2 has an external test report from 2025-04-14 confirming WCAG 2.1 level AA compliance.",
+   "proofs": [
+    {
+     "file": "referenzen.md",
+     "quote": "## R2 Fahrgast-App für Verkehrsbetriebe Musterland"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "- Barrierefreiheit: externer Prüfbericht vom 14.04.2025 bestätigt WCAG 2.1 Stufe AA"
+    }
+   ],
+   "fix": "",
+   "id": "Q13",
+   "settled": true
+  },
+  "Q14": {
+   "verdict": "not_met",
+   "reason": "The declaration on confidentiality and data protection exists only as an unsigned draft.",
+   "proofs": [
+    {
+     "file": "entwurf_erklaerungen_januar.md",
+     "quote": "# Entwürfe, nicht unterschrieben"
+    },
+    {
+     "file": "entwurf_erklaerungen_januar.md",
+     "quote": "- Verschwiegenheit und Datenschutz"
+    }
+   ],
+   "fix": "Sign and submit the declaration on confidentiality and data protection before the deadline.",
+   "id": "Q14",
+   "settled": true
+  },
+  "Q15": {
+   "verdict": "met",
+   "reason": "The company has a signed declaration dated 2026-12-01 confirming no exclusion grounds under §§ 123 and 124 GWB.",
+   "proofs": [
+    {
+     "file": "erklaerungen.md",
+     "quote": "- Keine Ausschlussgründe nach §§ 123 und 124 GWB, unterschrieben am 01.12.2026"
+    }
+   ],
+   "fix": "",
+   "id": "Q15",
+   "settled": true
+  },
+  "Q16": {
+   "verdict": "met",
+   "reason": "The insurance covers 5,000,000 euros for personal injury per claim, which exceeds the required 3,300,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q16",
+   "settled": true
+  },
+  "Q17": {
+   "verdict": "met",
+   "reason": "The insurance covers 2,000,000 euros for pure financial loss, exceeding the required 1,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Vermögensschäden, auch aus Verletzung des Datenschutzes | 2.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q17",
+   "settled": true
+  },
+  "Q18": {
+   "verdict": "not_met",
+   "reason": "The company has not provided software for 300 schools, as the school budget portal project was only discussed and never commissioned.",
+   "proofs": [
+    {
+     "file": "entwurf_referenz_schulen.md",
+     "quote": "Idee für einen Text: Schulbudget-Portal für 320 Schulen. Projekt wurde im Vertrieb besprochen, nie beauftragt."
+    }
+   ],
+   "fix": "",
+   "id": "Q18",
+   "settled": true
+  },
+  "Q19": {
+   "verdict": "not_met",
+   "reason": "The ISO/IEC 27001 certificate expired on 2026-11-30, prior to the submission deadline of 2027-01-19.",
+   "proofs": [
+    {
+     "file": "zertifikate.md",
+     "quote": "| ISO/IEC 27001 (Informationssicherheit) | Prüfstelle Muster | 30.11.2026 |"
+    },
+    {
+     "file": "zertifikate.md",
+     "quote": "Das Audit zur Erneuerung von ISO/IEC 27001 ist für den 16.02.2027 vereinbart."
+    }
+   ],
+   "fix": "",
+   "id": "Q19",
+   "settled": true
+  },
+  "Q20": {
+   "verdict": "not_met",
+   "reason": "The company does not have an established secure software development process, as the setup is only planned to start in May 2027.",
+   "proofs": [
+    {
+     "file": "planung_2027.md",
+     "quote": "- Aufbau eines sicheren Entwicklungsprozesses nach OWASP SAMM, Start im Mai 2027 vorgesehen"
+    }
+   ],
+   "fix": "",
+   "id": "Q20",
+   "settled": true
+  },
+  "Q21": {
+   "verdict": "met",
+   "reason": "The insurance covers 5,000,000 euros for personal injury and property damage, and 2,000,000 euros for financial loss, exceeding the required thresholds.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Sachschäden | 5.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Vermögensschäden, auch aus Verletzung des Datenschutzes | 2.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q21",
+   "settled": true
+  },
+  "Q22": {
+   "verdict": "met",
+   "reason": "The turnover from software platforms and AI platforms exceeded 350,000 euros net in each completed year: 930,000 euros in 2023, 1,570,000 euros in 2024, and 2,210,000 euros in 2025.",
+   "proofs": [
+    {
+     "file": "umsatz.md",
+     "quote": "| 2023 | 3.120.000 Euro | 520.000 Euro | 410.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2024 | 3.640.000 Euro | 690.000 Euro | 880.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2025 | 4.210.000 Euro | 860.000 Euro | 1.350.000 Euro |"
+    }
+   ],
+   "fix": "",
+   "id": "Q22",
+   "settled": true
+  },
+  "Q23": {
+   "verdict": "missing",
+   "reason": "None of the documents describe any reference project related to strategic road network planning.",
+   "proofs": [],
+   "fix": "",
+   "id": "Q23",
+   "settled": true
+  },
+  "Q24": {
+   "verdict": "not_met",
+   "reason": "The company does not comply with IT-Grundschutz; it only plans to examine alignment with it in 2027.",
+   "proofs": [
+    {
+     "file": "planung_2027.md",
+     "quote": "- Ausrichtung am IT-Grundschutz des BSI wird geprüft"
+    }
+   ],
+   "fix": "",
+   "id": "Q24",
+   "settled": true
+  },
+  "Q25": {
+   "verdict": "met",
+   "reason": "The total net turnover was 3,120,000 euros in 2023, 3,640,000 euros in 2024, and 4,210,000 euros in 2025, exceeding 1,500,000 euros each year.",
+   "proofs": [
+    {
+     "file": "umsatz.md",
+     "quote": "| 2023 | 3.120.000 Euro | 520.000 Euro | 410.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2024 | 3.640.000 Euro | 690.000 Euro | 880.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2025 | 4.210.000 Euro | 860.000 Euro | 1.350.000 Euro |"
+    }
+   ],
+   "fix": "",
+   "id": "Q25",
+   "settled": true
+  },
+  "Q26": {
+   "verdict": "missing",
+   "reason": "No document indicates turnover from comparable asset information and workforce management systems.",
+   "proofs": [],
+   "fix": "",
+   "id": "Q26",
+   "settled": true
+  },
+  "Q27": {
+   "verdict": "not_met",
+   "reason": "The current insurance covers only 5,000,000 euros for personal injury, and there is no agreement or valid commitment to increase it to 10,000,000 euros by contract award.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "angebot_versicherung_neu.md",
+     "quote": "Unverbindliches Angebot, nicht angenommen."
+    }
+   ],
+   "fix": "Accept the insurance offer or obtain a binding confirmation from an insurer to cover at least 10,000,000 euros for personal injury twice per year upon contract award.",
+   "id": "Q27",
+   "settled": true
+  },
+  "Q28": {
+   "verdict": "met",
+   "reason": "The insurance covers 5,000,000 euros for property damage with twice per year maximum liability, exceeding the required 1,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Sachschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q28",
+   "settled": true
+  },
+  "Q29": {
+   "verdict": "not_met",
+   "reason": "The total number of employees was 24 in 2023 and 27 in 2024, falling below the required minimum of 30.",
+   "proofs": [
+    {
+     "file": "personal.md",
+     "quote": "| 2023 | 24 | 11 | 9,6 | 5 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2024 | 27 | 12 | 10,4 | 4 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2025 | 31 | 14 | 12,1 | 3 |"
+    }
+   ],
+   "fix": "",
+   "id": "Q29",
+   "settled": true
+  },
+  "Q30": {
+   "verdict": "not_met",
+   "reason": "The company's ISO/IEC 27001 certificate expired on 2026-11-30, and the renewal audit is not scheduled until 2027-02-16.",
+   "proofs": [
+    {
+     "file": "zertifikate.md",
+     "quote": "| ISO/IEC 27001 (Informationssicherheit) | Prüfstelle Muster | 30.11.2026 |"
+    },
+    {
+     "file": "zertifikate.md",
+     "quote": "Das Audit zur Erneuerung von ISO/IEC 27001 ist für den 16.02.2027 vereinbart."
+    }
+   ],
+   "fix": "Reschedule and complete the ISO/IEC 27001 certification audit before the deadline of 2027-01-22.",
+   "id": "Q30",
+   "settled": true
+  },
+  "Q31": {
+   "verdict": "not_met",
+   "reason": "The company documents only five project references, none of which involve an asset information or workforce management system.",
+   "proofs": [
+    {
+     "file": "referenzen.md",
+     "quote": "## R1 Wissensassistent für Stadtwerke Beispielstadt"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "## R2 Fahrgast-App für Verkehrsbetriebe Musterland"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "## R3 Sharing-App für Stadt Neudorf"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "## R4 Campus-App für Hochschule Beispielberg"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "## R5 Rechnungseingang für Maschinenbau Muster AG"
+    }
+   ],
+   "fix": "",
+   "id": "Q31",
+   "settled": true
+  },
+  "Q32": {
+   "verdict": "not_met",
+   "reason": "The commercial register extract was retrieved on 2026-06-30, which is more than six months prior to the deadline on 2027-01-26.",
+   "proofs": [
+    {
+     "file": "handelsregister.md",
+     "quote": "- Abruf des Auszugs: 30.06.2026"
+    }
+   ],
+   "fix": "Request and submit a fresh trade register extract dated within six months of the submission deadline.",
+   "id": "Q32",
+   "settled": true
+  },
+  "Q33": {
+   "verdict": "met",
+   "reason": "The current insurance policy covers 5,000,000 euros each for personal injury and property damage, which exceeds the required 1,000,000 euros.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Sachschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q33",
+   "settled": true
+  },
+  "Q34": {
+   "verdict": "met",
+   "reason": "The project team lists exactly 2 project managers (Projektleitung 1 and 2) and 2 consultants (Beratung 1 and 2), totaling 4 persons.",
+   "proofs": [
+    {
+     "file": "personal.md",
+     "quote": "- Projektleitung 1: 12 Jahre Berufserfahrung, PMP, Professional Scrum Master I"
+    },
+    {
+     "file": "personal.md",
+     "quote": "- Projektleitung 2: 6 Jahre Berufserfahrung, IPMA Level D"
+    },
+    {
+     "file": "personal.md",
+     "quote": "- Beratung 1: 8 Jahre Digitalisierung und Prozessoptimierung, Professional Scrum Master I"
+    },
+    {
+     "file": "personal.md",
+     "quote": "- Beratung 2: 4 Jahre Anforderungsanalyse"
+    }
+   ],
+   "fix": "",
+   "id": "Q34",
+   "settled": true
+  },
+  "Q35": {
+   "verdict": "not_met",
+   "reason": "While team members hold Scrum Master certifications, no one in the team is certified as a SAFe Agilist.",
+   "proofs": [
+    {
+     "file": "personal.md",
+     "quote": "- Eine Zertifizierung als SAFe Agilist hat derzeit niemand im Team."
+    }
+   ],
+   "fix": "Have a team member obtain the SAFe Agilist certification or add a certified SAFe Agilist to the team before the deadline.",
+   "id": "Q35",
+   "settled": true
+  },
+  "Q36": {
+   "verdict": "not_met",
+   "reason": "The company has only 1 input management reference project (R5) with 140 person-days, failing the requirement of at least 2 reference projects.",
+   "proofs": [
+    {
+     "file": "referenzen.md",
+     "quote": "## R5 Rechnungseingang für Maschinenbau Muster AG"
+    },
+    {
+     "file": "referenzen.md",
+     "quote": "- Automatische Erkennung und Verteilung von Eingangsrechnungen (Inputmanagement)"
+    },
+    {
+     "file": "angebot_inputmanagement_2024.md",
+     "quote": "Ergebnis: Zuschlag ging an einen anderen Anbieter."
+    }
+   ],
+   "fix": "",
+   "id": "Q36",
+   "settled": true
+  },
+  "Q37": {
+   "verdict": "missing",
+   "reason": "There are no documents mentioning cost controlling references or ERP and IT transformations.",
+   "proofs": [],
+   "fix": "",
+   "id": "Q37",
+   "settled": true
+  },
+  "Q38": {
+   "verdict": "not_met",
+   "reason": "The company had a total of 24 employees in 2023, 27 in 2024, and 31 in 2025, which results in an average well below 50.",
+   "proofs": [
+    {
+     "file": "personal.md",
+     "quote": "| 2023 | 24 | 11 | 9,6 | 5 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2024 | 27 | 12 | 10,4 | 4 |"
+    },
+    {
+     "file": "personal.md",
+     "quote": "| 2025 | 31 | 14 | 12,1 | 3 |"
+    }
+   ],
+   "fix": "",
+   "id": "Q38",
+   "settled": true
+  },
+  "Q39": {
+   "verdict": "met",
+   "reason": "The insurance covers 5,000,000 euros per claim for personal injury and property damage, twice per year.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Personenschäden | 5.000.000 Euro | zweifach |"
+    },
+    {
+     "file": "versicherung.md",
+     "quote": "| Sachschäden | 5.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q39",
+   "settled": true
+  },
+  "Q40": {
+   "verdict": "met",
+   "reason": "The insurance covers 2,000,000 euros per claim for financial loss, twice per year.",
+   "proofs": [
+    {
+     "file": "versicherung.md",
+     "quote": "| Vermögensschäden, auch aus Verletzung des Datenschutzes | 2.000.000 Euro | zweifach |"
+    }
+   ],
+   "fix": "",
+   "id": "Q40",
+   "settled": true
+  },
+  "Q41": {
+   "verdict": "not_met",
+   "reason": "Total net turnover across all areas was 3,120,000 euros in 2023, 3,640,000 euros in 2024, and 4,210,000 euros in 2025, averaging 3,656,667 euros, which is below 5,000,000 euros.",
+   "proofs": [
+    {
+     "file": "umsatz.md",
+     "quote": "| 2023 | 3.120.000 Euro | 520.000 Euro | 410.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2024 | 3.640.000 Euro | 690.000 Euro | 880.000 Euro |"
+    },
+    {
+     "file": "umsatz.md",
+     "quote": "| 2025 | 4.210.000 Euro | 860.000 Euro | 1.350.000 Euro |"
+    }
+   ],
+   "fix": "",
+   "id": "Q41",
+   "settled": true
+  },
+  "Q42": {
+   "verdict": "met",
+   "reason": "A commercial register extract from Amtsgericht Kassel (HRB 00000) is available.",
+   "proofs": [
+    {
+     "file": "handelsregister.md",
+     "quote": "- Amtsgericht Kassel, HRB 00000 (erfunden)"
+    },
+    {
+     "file": "handelsregister.md",
+     "quote": "- Eintragung aktiv, keine Löschung vermerkt"
+    }
+   ],
+   "fix": "",
+   "id": "Q42",
+   "settled": true
+  }
+ }
+}

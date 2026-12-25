@@ -1,0 +1,100 @@
+{
+ "number": "902800-2026",
+ "title": "Projektcontrolling",
+ "buyer": "Universitätsklinikum Essen Anstalt des öffentlichen Rechts",
+ "city": "Essen",
+ "text": "Das Universitätsklinikum Essen (UKE) beabsichtigt im Rahmen einer strategischen Gesamtentwicklung Beratungsleistungen im Bereich Projektcontrolling zu vergeben.",
+ "procedure": "open",
+ "cpv": [
+  "72000000"
+ ],
+ "value": null,
+ "currency": "",
+ "lots": [
+  {
+   "id": "LOT-0000",
+   "title": "Projektcontrolling",
+   "text": "Auftraggeber ist das Universitätsklinikum Essen AöR, Hufelandstraße 55, 45147 Essen (nachfolgend \"UK Essen\"). Gegenstand ist ein Gesamtauftrag mit zwei Leistungsbereichen: (1) unabhängiges Projektcontrolling mit Schwerpunkt Kostencontrolling einschließlich Ampel- und Frühwarnsystem sowie Nutzencontrolling; (2) optional abrufbare operative Unterstützungsleistungen zur Absicherung gefährdeter Mitwirkungsleistungen des Auftraggebers bei der Transformation von SAP ECC 6.0 nach SAP S/4HANA und SAP SuccessFactors. Der Auftragnehmer hat für die gesamte ERP-/HCM-Transformation des UK Essen einen integrierten, prüffähigen Value Case zu entwickeln, fortzuschreiben und dessen Realisierung unabhängig zu überwachen. Der Value Case umfasst alle wesentlichen betroffenen administrativen Ende-zu-Ende-Prozesse und Funktionsbereiche bei den Transformationsvorhaben ERP, HCM und Payroll einschließlich übergreifender Schnittstellen, organisatorischer Veränderungen und relevanter Abhängigkeiten. Für jeden Werthebel sind Wirkmechanismus, ERP-/HCM/Payroll-Beitrag, Ausgangswert, Zielwert, KPI, Datenquelle, Annahmen, Realisierungswahrscheinlichkeit, Maßnahmen, Umsetzungsaufwand, verantwortlicher Fachbereich und zeitlicher Wirkungseintritt nachvollziehbar festzulegen. Der Auftragnehmer hat bei der fachlichen Beurteilung von ERP-, HCM und Payroll-Anforderungen die organisatorischen, wirtschaftlichen und versorgungsbezogenen Besonderheiten eines Universitätsklinikums zu berücksichtigen. Hierzu sind Auswir-kungen auf administrative Geschäftsprozesse, Schnittstellen zum klinischen Betrieb, Verantwortlichkeiten und Wertbeiträge nachvollziehbar zu bewerten. Die fachliche Bewertung darf sich nicht auf die technische Systemperspektive beschränken. Die Leistungen unterstützen, überwachen und steuern die gesondert beauftragten ERP- und HCM-Implementierungsvorhaben. Technische Implementierung, Customizing, Programmierung, technische Datenmigration, Lizenzlieferung und Systembetrieb werden mit diesem Auftrag nicht beschafft. Fachliche Datenaufbereitung und -validierung, Fachtests, Dokumentation und die Unterstützung der Mitwirkung des UK Essen gehören dagegen im beschriebenen Umfang zum Auftrag. Der Auftragnehmer hat die Leistungen der gesondert beauftragten ERP- und HCM-Implementierungspartner unabhängig hinsichtlich Leistungsfortschritt, Kosten, Terminen, Risiken, Qualität und fachlicher Zielerreichung zu überwachen. Hierzu sind vereinbarte Liefergegenstände und Ergebnisse anhand dokumentierter Anforderungen zu prüfen, Abweichungen und Handlungsbedarfe nachvollziehbar darzustellen sowie Prüf-, Eskalations- und Entscheidungsempfehlungen für den Auftraggeber vorzubereiten. Der Auftragnehmer hat geeignete daten- oder KI-gestützte Anwendungen zur Verbesserung des Projektcontrollings zu identifizieren, hinsichtlich Nutzen, Datenschutz und Informationssicherheit zu bewerten und nach Freigabe durch den Auftraggeber einzusetzen. Die vorstehenden Leistungsanforderungen (Wertbeitragssteuerung, Value-Case und Value Assurance, Krankenhaus- und Geschäftsprozesskompetenz, unabhängige Steuerung der Implementierungspartner sowie daten- und KI-gestützte Projektsteuerung) sind Bestandteil des Leistungsbereichs 1 (Projektcontrolling).",
+   "deadline": "2027-01-22 10:00",
+   "deadline_for": "offer",
+   "value": null,
+   "currency": "",
+   "duration": "48 months",
+   "criteria": [
+    {
+     "code": "slc-abil-ref-services",
+     "kind": "References for similar services",
+     "text": "A) Erklärung zur beruflichen Leistungsfähigkeit (§ 122 Abs. 2 Nr. 3 GWB i.V.m. § 46 Abs. 3 Nr. 1 VgV) durch Eigenerklärung des Bieters: Angabe von Referenzen über integriertes Kosten-/Projektcontrolling sowie Risiko-, Qualitäts- und Frühwarnkompetenz (MA 1 und MA 2). MA 1 - Integriertes Kostencontrolling Geben Sie mindestens eine Referenz über eigene erbrachte Controllingleistungen in einer ERP-/IT-Transformation an. Aus den Referenzangaben muss hervorgehen, dass Budgetstruktur, Ist-Kosten und Verpflichtungen, Restaufwand sowie Gesamtkostenprognose nachvollziehbar miteinander verknüpft und berichtet wurden. Stellen Sie die konkreten eigenen Ergebnisse dar. Allgemeine Implementierungsmitarbeit genügt nicht. MA 2 - Termin-, Risiko- und Qualitätsüberwachung Legen Sie mindestens eine Unternehmensreferenz zur Termin-, Risiko- und Qualitätssteuerung von Transformationsvorhaben sowie zur unabhängigen Steuerung eines Systemintegrators vor. Beschreiben Sie die geprüften Leistungen, festgestellten Abweichungen und abgeleiteten Maßnahmen. Weisen Sie zusätzlich anhand mindestens einer Referenz oder eines überprüfbaren Leistungsnachweises den praktischen Einsatz daten- oder KI-gestützter PMO-Methoden einschließlich menschlicher Kontrolle und erzieltem Nutzen nach. B) Erklärung zur beruflichen Leistungsfähigkeit (§ 122 Abs. 2 Nr. 3 GWB i.V.m. § 46 Abs. 3 Nr. 1 VgV) durch Eigenerklärung des Bieters: Angabe von Referenzen über Nutzen-/Effizienzcontrolling sowie fachliche ERP-/HCM-Transformations- und Integrationskompetenz (MA 3 und MA 4). MA 3 - Wirtschaftliche Nutzenbewertung und Ergebnisverfolgung Geben Sie mindestens zwei eigene einschlägige Unternehmensreferenzen zu einem integrierten Transformations-Value-Case und zur systematischen Ergebnisverfolgung an. Aus den Referenzen müssen insgesamt die Verbindung von ERP-/HCM-Anforderungen und Designentscheidungen mit quantifizierten Wertpotenzialen hervorgehen. Mindestens eine der beiden Referenzen muss einen tatsächlich eingerichteten Soll-Ist-Prozess mit mindestens einer durchgeführten Messung und Validierung eines Ergebniseffekts dokumentieren. MA 4 - Fachliche ERP-/HCM-Transformationskompetenz einschließlich Integration Geben Sie mindestens eine Referenz über zurechenbare fachliche Projektleistungen in SAP S/4HANA beziehungsweise einem vergleichbaren ERP-System und SAP SuccessFactors beziehungsweise einer vergleichbaren HCM-Plattform an. Stellen Sie die bearbeiteten systemübergreifenden Prozess-/Datenabhängigkeiten dar. Aus den Referenzangaben müssen Ihre Mitwirkung an einem fachlichen Zielbild und einem daraus abgeleiteten Phasen-/Meilensteinplan sowie die dokumentierte Abwägung zwischen Standardprozess und begründeter Abweichung hervorgehen. Bei anderen Systemen ist der konkrete Kompetenztransfer auf S/4HANA/SuccessFactors zu erläutern und durch Profile der verfügbaren Fachkräfte zu belegen. Unternehmensweite Strategieverantwortung, die Beschaffung eines Systemintegrators, eigene technische Implementierung oder ein SAP-Partnerstatus werden nicht verlangt. C) Erklärung zur beruflichen Leistungsfähigkeit (§ 122 Abs. 2 Nr. 3 GWB i.V.m. § 46 Abs. 3 Nr. 1 VgV) durch Eigenerklärung des Bieters: Angabe von Referenzen über operative Mitwirkungsunterstützung, administrative Prozessverbesserung, Stabilisierung, Veränderungsbegleitung und Wissenstransfer (MA 5 und MA 6). MA 5 - Operative fachliche Mitwirkungsunterstützung und verfügbare Fachkompetenzen Geben Sie mindestens eine Referenz über zurechenbare eigene Leistungen in der operativen fachlichen Mitwirkungsunterstützung bei Transformationen an. Die Referenzangaben müssen mindestens eine tatsächlich bearbeitete administrative Prozessverbesserung mit dokumentiertem Ist-/Sollablauf, fachlichen Anforderungen und Ergebnisprüfung erkennen lassen. Referenzen dürfen unterschiedliche Bereiche belegen. Weisen Sie zusätzlich durch eine Rollenübersicht, fachliche Profile und verbindliche Kapazitätszusagen nach, dass verfügbare Fachkompetenzen für Personalwirtschaft, Finanzwirtschaft, Controlling und Logistik/Materialwirtschaft alle vier Bereiche vollständig abdecken. Ein bestimmtes neues Modul, die Ablösung einer Mindestzahl von Fremdsystemen oder ein bestimmter institutioneller Referenzkunde werden nicht verlangt. MA 6 - Stabilisierung gefährdeter Arbeitspakete, Befähigung und Übergabe Geben Sie mindestens eine Referenz über ein tatsächlich bearbeitetes gefährdetes Arbeitspaket an. Stellen Sie die Ursachenanalyse, den priorisierten Maßnahmen-/Einsatzplan, die konkreten operativen Ergebnisse sowie die dokumentierte Befähigung und Übergabe an den Fachbereich dar. Nachzuweisen sind die Einbindung der betroffenen Funktionsgruppen, eine zielgruppengerechte Kommunikations- oder Schulungsmaßnahme und die Prüfung, ob der Fachbereich die übergebenen Arbeitsschritte eigenständig fortführen konnte. D) Gemeinsame Nachweisregeln gemäß Vergabeunterlagen",
+     "points": null
+    },
+    {
+     "code": "slc-abil-staff-yrly-avg-mp",
+     "kind": "Number of staff",
+     "text": "A) Erklärung zur beruflichen Leistungsfähigkeit (§ 122 Abs. 2 Nr. 3 GWB i.V.m. § 46 Abs. 3 Nr. 8 VgV) durch Eigenerklärung des Bieters: Erklärung, aus der die durchschnittliche jährliche Beschäftigtenzahl des Unternehmens und die Zahl seiner Führungskräfte in den letzten drei Jahren ersichtlich ist. Mindestanforderung: Bewerber müssen in den letzten drei abgeschlossenen Geschäftsjahren (2023 bis 2025) im Durchschnitt mindestens 50 festangestellte Beschäftigte mit Arbeitsort in Deutschland nachweisen, die jeweils das Sprachniveau C1 oder höher des Gemeinsamen Europäischen Referenzrahmens für Sprachen in Deutsch aufweisen. Bei Bewerbergemeinschaften werden die Mitarbeiterzahlen der einzelnen Mitglieder kumuliert; maßgeblich ist die Gesamtzahl aller Mitglieder der Gemeinschaft. B) Erklärung zur beruflichen Leistungsfähigkeit (§ 122 Abs. 2 Nr. 3 GWB i.V.m. § 46 Abs. 3 Nr. 8 VgV) durch Eigenerklärung des Bieters: Benennung der vorgesehenen Schlüsselrollen für die Controllingleitung und die operative Einsatzkoordination mit fachlichem Profil, Verfügbarkeit und Vertretung. Beide Funktionen sind personell zu trennen. Die Fachgebiete Finanzwirtschaft, Controlling, Logistik/Materialwirtschaft und Personalwirtschaft müssen durch eigene oder verbindlich verfügbare fremde Kapazitäten abgedeckt sein.",
+     "points": null
+    },
+    {
+     "code": "slc-abil-subc",
+     "kind": "Subcontracting",
+     "text": "A) Beim gewöhnlichen Unterauftrag sind mit dem Angebot die vorgesehenen Leistungsanteile und die bereits bekannten Leistungserbringer anzugeben. Ein gesonderter Verfügbarkeitsnachweis mit dem Angebot wird nur verlangt, soweit deren Kapazitäten zugleich die Eignung tragen. Weitere rechtmäßig geforderte Nachweise und die vertraglichen Einsatzvoraussetzungen bleiben unberührt; maßgeblich ist Abschnitt 6.8.2. B) Beruft sich ein Bieter zum Nachweis seiner Eignung (wirtschaftliche und finanzielle sowie technische und berufliche Leistungsfähigkeit) auf die Kapazitäten anderer Unternehmen (sog. Eignungsleihe), so hat er nachzuweisen, dass ihm die für den Auftrag erforderlichen Mittel tatsächlich zur Verfügung stehen (für die technische und berufliche Leistungsfähigkeit muss der Eignungsleihende Nachunternehmer sein, nimmt der Bieter für die wirtschaftliche und finanzielle Leistungsfähigkeit die Kapazitäten anderer Unternehmen in Anspruch, müssen diese gemeinsam für die Auftragsausführung haften; die Haftungserklärung ist gleichzeitig mit der \"Verpflichtungserklärung\" abzugeben).",
+     "points": null
+    },
+    {
+     "code": "slc-stand-ins",
+     "kind": "Insurance",
+     "text": "Erklärung zur Berufs- oder Betriebshaftpflichtversicherung (§ 122 Abs. 2 Nr. 2 GWB i.V.m. § 45 Abs. 1 Nr. 3 VgV). Mindestanforderung: Nachweis einer Firmenhaftpflichtversicherung mit folgenden Deckungssum-men: Personen- und Sachschäden: Mindestens 5.000.000,00 Euro pro Schadensfall, zweifach maximiert im Jahr Vermögensschäden: Mindestens 2.000.000,00 Euro pro Schadensfall, zweifach maximiert im Jahr Nachweis der aufgeführten Versicherungen durch Eigenerklärung nach Anlage 2F2.4 oder Bescheinigung des Versicherungsgebers oder Bescheinigung eines Versicherungsgebers, dass eine entsprechende Versicherung im Auftragsfall abgeschlossen wird (jeweils Kopie ausreichend). Die Haftpflichtversicherung muss bei ei-nem in der EU zugelassenen Haftpflichtversicherer oder Kreditinstitut abgeschlossen worden sein. Die Haftpflichtversicherung muss während der gesamten Vertragslaufzeit aufrechterhalten und nachgewiesen werden. Der Bieter hat zu gewährleisten, dass zur Deckung eines Schadens aus dem Vertrag Versicherungsschutz in Höhe der im Vertrag genannten Deckungssummen besteht.",
+     "points": null
+    },
+    {
+     "code": "slc-stand-ratio",
+     "kind": "Financial ratios",
+     "text": "Nur auf begründete Nachfrage der Vergabestelle: Darstellung der gesellschaftsrechtlichen Strukturen des Bieters, soweit für die vergaberechtliche Prüfung erforderlich.",
+     "points": null
+    },
+    {
+     "code": "slc-stand-to-spec",
+     "kind": "Turnover in this field",
+     "text": "Erklärung zum Umsatz mit Projekt-/Kostencontrolling und fachlichen Transformations-/Mitwirkungsunterstützungsleistungen in ERP-/HCM-Vorhaben für die letzten drei verfügbaren abgeschlossenen Geschäftsjahre; bei kürzerem Bestehen für den verfügbaren Zeitraum. Umsätze aus sachfremden Gesundheitsleistungen werden nicht allein wegen ihrer Branchenzugehörigkeit angerechnet. Mindestanforderung: Durchschnittlicher Netto-Jahresumsatz von mindestens 5 Millionen Euro in den letzten drei abgeschlossenen Geschäftsjahren aus den vorstehend bezeichneten Leistungen. Bei Bietergemeinschaften werden die Umsätze der Mitglieder addiert.",
+     "points": null
+    },
+    {
+     "code": "slc-suit-reg-trade",
+     "kind": "Trade register",
+     "text": "Nachweis der Eintragung in ein Berufs- oder Handelsregister oder gleichwertiger Nachweis nach dem Recht des Niederlassungs- beziehungsweise Herkunftsstaats, soweit die Eintragung für die erlaubte Berufsausübung vorgeschrieben ist (§ 44 Abs. 1 VgV). Die zugelassenen Eigenerklärungs-, EEE- und Ersatznachweise nach Abschnitt 7 bleiben unberührt.",
+     "points": null
+    }
+   ],
+   "awards": [
+    {
+     "type": "quality",
+     "name": "Beratungskonzept",
+     "text": "Gemäß Vergabeunterlagen",
+     "weight": 20.0,
+     "unit": "%"
+    },
+    {
+     "type": "quality",
+     "name": "Anbieterpräsentation",
+     "text": "Gemäß Vergabeunterlagen",
+     "weight": 20.0,
+     "unit": "%"
+    },
+    {
+     "type": "quality",
+     "name": "Erfahrung u Expertise eingesetzten Personals",
+     "text": "Gemäß Vergabeunterlagen",
+     "weight": 30.0,
+     "unit": "%"
+    },
+    {
+     "type": "price",
+     "name": "Preis",
+     "text": "Gemäß Vergabeunterlagen",
+     "weight": 30.0,
+     "unit": "%"
+    }
+   ],
+   "documents": "https://xvergabe.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a29e33ced2-4b25b38ec5566d34&"
+  }
+ ]
+}
