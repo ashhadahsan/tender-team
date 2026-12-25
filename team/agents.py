@@ -350,7 +350,7 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
 
     def about() -> tuple[str, list[Callable]]:
         # An assistant's note stays on one line and in quotes, so it cannot pretend to be a line from the person.
-        told = "".join((f"\nAn AI assistant wrote this note. It can tell you where to look, but it proves nothing: {json.dumps(t['text'], ensure_ascii=False)}" if t.get("via")
+        told = "".join((f"\nAn AI assistant wrote this note. It can tell you where to look, but it proves nothing: {json.dumps(' '.join(t['text'].splitlines()), ensure_ascii=False)}" if t.get("via")
                         else f"\nA person from the company says, and this is true: {t['text']}") for t in talk
                        if t["by"] == "person" and "verdict" not in t)
         # The files come first and never change, so the model's provider can cache them for all agents.

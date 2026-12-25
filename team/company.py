@@ -7,6 +7,7 @@ the made-up example company in company/ is used.
 import io
 import pathlib
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -149,7 +150,13 @@ def typed(name: str) -> str:
     return f"{p.stem if p.suffix.lower() in ('.md', '.txt', '.csv', '.docx', '.xlsx', *PICTURES) else name}.txt"
 
 
+def key(name: str) -> str:
+    """Equal for two names that are the same file on a Mac or on Windows: upper or lower case, and "ü" as one sign or as two."""
+    return unicodedata.normalize("NFC", unicodedata.normalize("NFC", name).casefold())
+
+
 def _path(name: str) -> pathlib.Path:
+    name = unicodedata.normalize("NFC", name)  # a Mac sends "ü" as two signs
     stem = re.sub(r"[^\w -]+", "-", pathlib.PurePath(name.replace("\\", "/")).stem).strip(" -")[:80]
     if not stem:
         raise ValueError("The file needs a name.")
@@ -157,8 +164,8 @@ def _path(name: str) -> pathlib.Path:
 
 
 def find(name: str) -> str | None:
-    """The file that a document with this name would replace. Upper and lower case do not matter."""
-    return next((p.name for p in OWN.glob("*.md") if p.name.casefold() == _path(name).name.casefold()), None)
+    """The file that a document with this name would replace."""
+    return next((p.name for p in OWN.glob("*.md") if key(p.name) == key(_path(name).name)), None)
 
 
 def save(name: str, text: str) -> str:

@@ -252,9 +252,8 @@ class Desk:
 
     async def origins(self) -> dict[str, str]:
         """The company files that an assistant added, and which one. The page marks them, because the agents trust every file."""
-        # Upper and lower case are the same file on a Mac and on Windows.
-        last = {x["text"].removesuffix(BY_AI).casefold(): x["who"] for x in await self.log() if x["what"] == "file"}
-        return {name: who for name in company.Company().files if (who := last.get(name.casefold(), YOU)) != YOU}
+        last = {company.key(x["text"].removesuffix(BY_AI)): x["who"] for x in await self.log() if x["what"] == "file"}
+        return {name: who for name in company.Company().files if (who := last.get(company.key(name), YOU)) != YOU}
 
     async def add_file(self, name: str, data: bytes, who: str = YOU) -> dict:
         """Turns one document of the company into text and keeps it. A model only reads scans and photos."""
