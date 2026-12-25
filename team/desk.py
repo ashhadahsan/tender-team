@@ -22,6 +22,8 @@ from team import agents, company
 SHOWN = ("notice", "requirements", "findings", "decision", "page", "approved")
 Result = Literal["open", "submitted", "won", "lost", "skipped"]
 Emit = Callable[[dict], None]
+YOU = "you"
+BY_AI = ", read by AI from a scan"
 NO_KEY = "There is no key for an AI model yet. Put one into the file .env, the README shows how."
 
 
@@ -176,12 +178,13 @@ class Desk:
                 "log": [{**{k: x[k] for k in ("at", "run", "who", "what")}, "text": json.loads(x["text"])["title"] if x["what"] == "draft" else x["text"],
                          "tender": titles.get(x["run"], "")} for x in reversed(log[-60:])]}
 
-    async def go(self, run_id: str, answer: Answer | None, emit: Emit, who: str = "you") -> None:
+    async def go(self, run_id: str, answer: Answer | None, emit: Emit, who: str = YOU) -> None:
         """Starts a check, continues it after a stop, or hands over an answer. A finished check only shows its state."""
         async with self.locks[run_id]:
             t = await self.get(run_id)
             run = agents.Run(spent=t["usd"])
-            emit({"type": "company", "files": run.company.files, "worker": run.worker, "critic": run.critic, "own": run.company.own})
+            emit({"type": "company", "files": run.company.files, "worker": run.worker, "critic": run.critic, "own": run.company.own,
+                  "by": await self.origins()})
             if t["notice"]:
                 emit({"type": "state", "state": {k: t[k] for k in SHOWN if t[k]}})
                 emit({"type": "after", "result": t["result"], "drafts": t["drafts"]})
@@ -201,7 +204,7 @@ class Desk:
                 await self.graph.aupdate_state(config(run_id), {"approved": None}, as_node="write")
                 emit({"type": "state", "state": {"approved": None}})
             if t["waiting"] or t["approved"]:
-                first = Command(resume=answer.model_dump())
+                first = Command(resume={**answer.model_dump(), "via": "" if who == YOU else who})
             elif t["notice"]:
                 first = None  # goes on where it stopped
             async for part in self.graph.astream(first, config(run_id), context=run, stream_mode=["custom", "updates"], version="v2"):
@@ -225,7 +228,7 @@ class Desk:
                 was, now = (agents.say_result(t["findings"][r["id"]]) for t in (old, new))
                 await self.note(new["id"], who, "looked again", f"{r['title']}: {was}" + (f", now {now}" if was != now else ", stays the same"))
 
-    async def draft(self, run_id: str, req: str, emit: Emit, who: str = "you") -> dict:
+    async def draft(self, run_id: str, req: str, emit: Emit, who: str = YOU) -> dict:
         async with self.locks[run_id]:
             t = await self.get(run_id)
             if req not in t["findings"]:
@@ -239,20 +242,27 @@ class Desk:
             emit({"type": "end", "waiting": t["waiting"]})
             return made
 
-    async def result(self, run_id: str, result: Result, who: str = "you") -> None:
+    async def result(self, run_id: str, result: Result, who: str = YOU) -> None:
         t = await self.get(run_id)
         if not t["approved"]:
             raise ValueError("A person has to approve the decision on the page first.")
         if t["result"] != result:
             await self.note(run_id, who, "result", result)
 
-    async def add_file(self, name: str, data: bytes, who: str = "you") -> dict:
+    async def origins(self) -> dict[str, str]:
+        """The company files that an assistant added, and which one. The page marks them, because the agents trust every file."""
+        last = {x["text"].removesuffix(BY_AI): x["who"] for x in await self.log() if x["what"] == "file"}
+        return {name: who for name, who in last.items() if who != YOU}
+
+    async def add_file(self, name: str, data: bytes, who: str = YOU) -> dict:
         """Turns one document of the company into text and keeps it. A model only reads scans and photos."""
-        text, scan, run = company.to_text(name, data), False, agents.Run()
+        if who != YOU and company.exists(name) and (await self.origins()).get(company.saved_as(name)) != who:
+            raise ValueError(f"The person added {company.saved_as(name)}, so only they can replace it, on the page. Use another name.")
+        text, scan, run = await asyncio.to_thread(company.to_text, name, data), False, agents.Run()
         if not text.strip():
             if not ready():
                 raise ValueError(f"{name} is a picture or a scan. An AI model has to read it, and there is no key yet.")
             scan, text = True, await agents.transcribe(run, data, company.PICTURES[pathlib.Path(name).suffix.lower()])
         saved = company.save(name, text)
-        await self.note("", who, "file", f"{saved}, read by AI from a scan" if scan else saved, run.spent)
+        await self.note("", who, "file", saved + BY_AI * scan, run.spent)
         return {"name": saved, "text": text, "scan": scan}

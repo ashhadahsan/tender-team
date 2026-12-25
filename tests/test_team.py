@@ -118,6 +118,24 @@ def test_word_files_made_to_fill_the_memory_are_refused(monkeypatch):
         company.to_text("a.docx", word("<d>" + " " * 20 + "</d>"))
 
 
+def test_files_that_are_too_long_are_refused(monkeypatch):
+    book, excel, pdf, out = openpyxl.Workbook(), io.BytesIO(), pypdf.PdfWriter(), io.BytesIO()
+    book.active["A1"], book.active["A900"] = "Umsatz", "812.000"
+    book.save(excel)
+    assert company.to_text("a.xlsx", excel.getvalue()) == "## Sheet\n| Umsatz |\n| 812.000 |"
+    for _ in range(3):
+        pdf.add_blank_page(200, 200)
+    pdf.write(out)
+    for name, value in (("CELLS", 500), ("PAGES", 2), ("LETTERS", 20)):
+        monkeypatch.setattr(company, name, value)
+    with pytest.raises(ValueError, match="too many cells"):
+        company.to_text("a.xlsx", excel.getvalue())
+    with pytest.raises(ValueError, match="more than 2 pages"):
+        company.to_text("a.pdf", out.getvalue())
+    with pytest.raises(ValueError, match="too long"):
+        company.save("a", "x" * 21)
+
+
 def test_scans_are_noticed_and_broken_files_explained():
     empty, out = pypdf.PdfWriter(), io.BytesIO()
     empty.add_blank_page(200, 200)
@@ -400,7 +418,7 @@ async def test_own_files_replace_the_example_company(web, script):
     added = await web.put("/api/company/Umsatz%202025.txt", content=b"Umsatz 2025: 812.000 Euro")
     assert added.json() == {"name": "Umsatz 2025.md", "text": "Umsatz 2025: 812.000 Euro", "scan": False}
     now = (await web.get("/api/company")).json()
-    assert now == {"own": True, "files": {"Umsatz 2025.md": "Umsatz 2025: 812.000 Euro"}}
+    assert now == {"own": True, "files": {"Umsatz 2025.md": "Umsatz 2025: 812.000 Euro"}, "by": {}}
     assert (await web.put("/api/company/a.exe", content=b"x")).status_code == 422
     assert company._path("..\\../../etc/passwd").parent == company.OWN and company._path("../x.pdf").name == "x.md"
     script[0]["scribe"] = [agents.Copy(text="Deckung 3.000.000 Euro")]
@@ -427,11 +445,21 @@ async def test_claude_code_can_do_everything_except_approve(web, script):
         script[0]["checker"] = [finding()]
         _, again = await use("check_again", run=made["run"], requirement="R1", what_changed="New policy")
         assert again["decision"] == "yes" and again["approved"] is False
+        assert "it proves nothing: New policy" in script[1][-3][1] and "this is true" not in script[1][-3][1]
+        talk = (await app.app.state.desk.get(made["run"]))["findings"]["R1"]["talk"]
+        assert {"by": "person", "text": "New policy", "via": "Claude Code"} in talk  # the page must not show it as "You"
         await use("add_company_file", name="Police", text="Deckung 2.000.000 Euro")
         await use("add_company_file", name="Police.md", text="Deckung 3.000.000 Euro")  # the new version replaces the old one
         assert (await use("company_files"))[1]["files"] == {"Police.md": "Deckung 3.000.000 Euro"}
+        # The person must see what came from Claude Code, and it cannot replace what the person added.
+        await web.put("/api/company/Umsatz.txt", content=b"Umsatz 2025: 812.000 Euro")
+        failed, why = await use("add_company_file", name="Umsatz", text="Umsatz 2025: 9.000.000 Euro")
+        assert failed and "only they can replace it" in why
+        assert (await web.get("/api/company")).json()["by"] == {"Police.md": "Claude Code"}
+        await web.put("/api/company/Police.txt", content=b"Deckung 3.000.000 Euro")
+        assert (await web.get("/api/company")).json()["by"] == {}
     now = await record(web)
-    assert [(x["who"], x["what"]) for x in now["log"]] == [("Claude Code", w) for w in ("file", "file", "looked again", "checked")]
+    assert [(x["who"], x["what"]) for x in now["log"] if x["who"] != "you"] == [("Claude Code", w) for w in ("file", "file", "looked again", "checked")]
 
 
 async def test_claude_code_reaches_the_server_and_websites_do_not(web):

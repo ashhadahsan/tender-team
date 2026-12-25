@@ -17,7 +17,8 @@ from defusedxml.ElementTree import fromstring  # openpyxl uses defusedxml too wh
 ROOT = pathlib.Path(__file__).parent.parent
 SAMPLE = ROOT / "company"
 OWN = ROOT / "my-company"
-UNPACKED = 100_000_000  # Word and Excel files are zip files: a small one can unpack to many gigabytes.
+# Limits, because a small file can unpack to many gigabytes or claim to have a billion cells.
+UNPACKED, PAGES, CELLS, LETTERS = 100_000_000, 300, 500_000, 1_000_000
 PICTURES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".pdf": "application/pdf"}
 
 
@@ -68,6 +69,8 @@ def _pdf(data: bytes) -> str:
     reader = pypdf.PdfReader(io.BytesIO(data))
     if reader.is_encrypted and not reader.decrypt(""):
         raise ValueError("This PDF has a password. Save it without one and add it again.")
+    if len(reader.pages) > PAGES:
+        raise ValueError(f"This PDF has more than {PAGES} pages. Add only the part that matters.")
     pages = []
     for page in reader.pages:
         lines = (re.split(r"\s{3,}", line.strip()) for line in page.extract_text(extraction_mode="layout").splitlines())
@@ -98,10 +101,16 @@ def _excel(data: bytes) -> str:
             value = int(value)
         return "" if value is None else str(value).removesuffix(" 00:00:00")
 
-    out = []
+    out, cells = [], 0
     for sheet in openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True):
-        rows = [[text(v) for v in row] for row in sheet.iter_rows(values_only=True)]
-        out += [f"## {sheet.title}", *(_row(r) for r in rows if any(r))]
+        sheet.reset_dimensions()  # the size that the file claims can be wrong
+        out.append(f"## {sheet.title}")
+        for row in sheet.iter_rows(values_only=True):
+            cells += len(row) + 1
+            if cells > CELLS:
+                raise ValueError("This Excel file has too many cells. Add only the part that matters.")
+            if any(texts := [text(v) for v in row]):
+                out.append(_row(texts))
     return "\n".join(out)
 
 
@@ -139,10 +148,20 @@ def _path(name: str) -> pathlib.Path:
     return OWN / f"{stem}.md"
 
 
+def saved_as(name: str) -> str:
+    return _path(name).name
+
+
+def exists(name: str) -> bool:
+    return _path(name).exists()
+
+
 def save(name: str, text: str) -> str:
     """Keeps the text of one document. The same name replaces the old text."""
     if len(text.strip()) < 10:
         raise ValueError(f"{name}: there is no text in it.")
+    if len(text) > LETTERS:
+        raise ValueError(f"{name}: the text is too long. Add only the part that matters.")
     path = _path(name)
     OWN.mkdir(exist_ok=True)
     path.write_text(text, encoding="utf-8")

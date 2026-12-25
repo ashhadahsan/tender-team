@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Button, Problem, field, why } from "./parts.tsx";
 import { call } from "./run.ts";
 
-type Files = { own: boolean; files: Record<string, string> };
+type Files = { own: boolean; files: Record<string, string>; by: Record<string, string> };
 type Added = { name: string; text: string; scan: boolean };
 
 const WANTED: [string, string][] = [
@@ -71,7 +71,7 @@ export function CompanyPage() {
             {now && !now.own && <p className="py-3 text-soft">Muster Digital GmbH is made up. The agents use it until you add your first own file.</p>}
             {names.map((name) => (
               <details key={name} className="border-b border-line">
-                <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-3 hover:bg-sheet"><span className="min-w-0 truncate font-semibold">{name.replace(/\.md$/, "")}</span><span className="shrink-0 text-sm text-soft">What the agents read</span></summary>
+                <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-3 hover:bg-sheet"><span className="min-w-0 truncate font-semibold">{name.replace(/\.md$/, "")}</span>{now!.own && now!.by[name] && <span className="shrink-0 text-sm font-semibold text-pencil">Added by {now!.by[name]}</span>}<span className="shrink-0 text-sm text-soft">What the agents read</span></summary>
                 <pre lang="de" className="max-h-80 overflow-auto bg-sheet px-4 py-3 font-serif text-[1rem] whitespace-pre-wrap">{now!.files[name]}</pre>
                 {now!.own && <button type="button" onClick={() => void remove(name)} className="min-h-11 px-3 font-semibold text-pencil underline underline-offset-4">Remove this file</button>}
               </details>

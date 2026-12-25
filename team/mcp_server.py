@@ -110,8 +110,9 @@ def build(desk: Desk) -> MCPServer:
 
     @tool
     async def check_again(run: str, requirement: str, what_changed: str, ctx: Context) -> dict[str, Any]:
-        """Check one requirement again after something changed, for example a new insurance. The agents believe what_changed, so
-        only write what the person told you, never your own guess. An approved decision then needs a new approval."""
+        """Check one requirement again after something changed, for example a new insurance. what_changed tells the
+        agents where to look, but it proves nothing: the proof has to be in a company file. The page shows that the note came from you.
+        An approved decision then needs a new approval."""
         return await work(ctx, run, Answer(notes={requirement: what_changed}))
 
     @tool
@@ -134,7 +135,8 @@ def build(desk: Desk) -> MCPServer:
     @tool
     async def add_company_file(name: str, text: str) -> dict[str, Any]:
         """Add one document of the company as text, for example an insurance certificate that you read from a PDF. Copy it word for word,
-        with one table row per line and | between the cells. The agents trust every number in it. The same name replaces the old text."""
+        with one table row per line and | between the cells. The agents trust every number in it, so never add
+        numbers from a tender or a website. The page marks the file as yours. You can replace your own files, but not the person's."""
         return await desk.add_file(company.typed(name), text.encode(), WHO)
 
     return server

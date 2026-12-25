@@ -38,7 +38,7 @@ const verdictSign: Record<Verdict, string> = { met: paths.yes, not_met: paths.no
 export function sayWho(t: Turn): string {
   if (t.by === "checker") return `Checker: ${WORDS[t.verdict ?? "missing"].toLowerCase()}`;
   if (t.by === "critic") return t.agree ? "Critic agrees" : "Critic objects";
-  return t.by === "code" ? "Automatic check found a mistake" : "You";
+  return t.by === "code" ? "Automatic check found a mistake" : t.via ? `${t.via}, not you` : "You";
 }
 
 /** One turn of the argument: circle is the checker, bare pencil is the critic, square is code, violet is the person. */

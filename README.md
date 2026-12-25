@@ -95,7 +95,7 @@ Then ask, for example:
 - "Here is our new insurance as a PDF. Add it and check that point again."
 - "We won the tender in Leipzig. Save it and show me our win rate."
 
-It has 11 tools: search, read, check, show a check, open problems, write a paper, check again, save a result, track record, and your company files. **There is no tool to approve a decision.** Only a person can do that, on the web page. Searching and reading need no key.
+It has 11 tools: search, read, check, show a check, open problems, write a paper, check again, save a result, track record, and your company files. **There is no tool to approve a decision.** Only a person can do that, on the web page. The page also marks every note and file that came from Claude Code, and Claude Code cannot replace a file that you added. Searching and reading need no key.
 
 ## Limits
 

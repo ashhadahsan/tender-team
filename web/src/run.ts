@@ -2,7 +2,7 @@
 
 export type Verdict = "met" | "not_met" | "missing";
 export type Speaker = "checker" | "critic" | "code" | "person";
-export type Turn = { by: Speaker; text: string; verdict?: Verdict; agree?: boolean; seconds?: number };
+export type Turn = { by: Speaker; text: string; verdict?: Verdict; agree?: boolean; seconds?: number; via?: string }; // via: the assistant that wrote it for the person
 export type Proof = { file: string; quote: string };
 export type Finding = { verdict: Verdict; reason: string; proofs: Proof[]; fix: string; settled: boolean; talk: Turn[] };
 export type Requirement = {
@@ -25,7 +25,7 @@ type Saved = Partial<{
 }>;
 
 export type Event = { t?: number } & (
-  | { type: "company"; files: Record<string, string>; worker?: string; critic?: string }
+  | { type: "company"; files: Record<string, string>; by?: Record<string, string>; worker?: string; critic?: string }
   | { type: "after"; result: Result; drafts?: Record<string, Draft> }
   | { type: "draft"; req: string; draft: Draft }
   | { type: "state"; state: Saved }
@@ -44,6 +44,7 @@ export type Work = { agent: string; text: string; talk: Turn[] };
 export type Run = Saved & {
   findings: Record<string, Finding>;
   files: Record<string, string>;
+  by: Record<string, string>; // files that an assistant added
   working: Record<string, Work>;
   now: string; // what the agents outside the requirements do
   doing: string; // which of them it is
@@ -60,7 +61,7 @@ export type Run = Saved & {
   drafts: Record<string, Draft>;
 };
 
-export const empty: Run = { result: "open", drafts: {}, findings: {}, files: {}, working: {}, now: "", doing: "", steps: {}, usd: 0, seconds: 0, waiting: false, going: false, error: "" };
+export const empty: Run = { result: "open", drafts: {}, findings: {}, files: {}, by: {}, working: {}, now: "", doing: "", steps: {}, usd: 0, seconds: 0, waiting: false, going: false, error: "" };
 
 const drop = <T,>(from: Record<string, T>, key: string) => Object.fromEntries(Object.entries(from).filter(([k]) => k !== key));
 
@@ -68,7 +69,7 @@ export function step(run: Run, e: Event): Run {
   const next = { ...run, going: true, seconds: Math.max(run.seconds, e.t ?? 0) };
   switch (e.type) {
     case "company":
-      return { ...next, files: e.files, worker: e.worker, critic: e.critic };
+      return { ...next, files: e.files, by: e.by ?? {}, worker: e.worker, critic: e.critic };
     case "state":
       return { ...next, ...e.state, findings: { ...run.findings, ...e.state.findings }, now: e.state.page ? "" : run.now };
     case "after":

@@ -157,7 +157,7 @@ async def result(run_id: str, body: After) -> dict:
 @app.get("/api/company")
 async def company_files() -> dict:
     c = company.Company()
-    return {"own": c.own, "files": c.files}
+    return {"own": c.own, "files": c.files, "by": await app.state.desk.origins()}
 
 
 @app.post("/api/company")

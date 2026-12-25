@@ -37,6 +37,7 @@ function CompanyFile({ run, file, quotes }: { run: Run; file: string; quotes: st
   return (
     <section>
       <h4 className="mb-1.5 text-sm font-semibold text-soft">Your file {file} says</h4>
+      {run.by[file] && <p className="mb-1.5 max-w-[65ch] text-sm font-semibold text-pencil">{run.by[file]} added this file, not you. Compare it with the real paper before you approve.</p>}
       <div ref={box} lang="de" className={paper} tabIndex={0}>
         {blocks(run.files[file] ?? "", quotes).map((b, i) => {
           const text = (cell: string) => (b.marked && cell ? <mark>{cell}</mark> : cell);

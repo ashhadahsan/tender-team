@@ -290,6 +290,7 @@ class Job(TypedDict):
     source: str
     facts: str
     note: str
+    via: str  # the assistant that wrote the note, empty when the person did
     before: dict
 
 
@@ -326,13 +327,13 @@ def to_checkers(state: State) -> list[Send] | str:
     return [Send("check", _job(state, r)) for r in state["requirements"]]
 
 
-def _job(state: State, requirement: dict, note: str = "") -> Job:
+def _job(state: State, requirement: dict, note: str = "", via: str = "") -> Job:
     lot = next(x for x in state["notice"]["lots"] if x["id"] == requirement["lot"])
     # Long requirements are cut into several texts in the database, so the next one of the same kind goes along.
     at, texts = requirement["at"], lot["criteria"]
     source = "\n\n".join(c["text"] for c in texts[at:at + 2] if c["kind"] == texts[at]["kind"]) if at is not None else (
         " ".join(requirement["quotes"]))
-    return Job(requirement=requirement, source=source, facts=_facts(state["notice"], lot), note=note,
+    return Job(requirement=requirement, source=source, facts=_facts(state["notice"], lot), note=note, via=via,
                before=state.get("findings", {}).get(requirement["id"], {}))
 
 
@@ -347,7 +348,8 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
         runtime.stream_writer({"req": r["id"], "agent": who, **event})
 
     def about() -> tuple[str, list[Callable]]:
-        told = "".join(f"\nA person from the company says, and this is true: {t['text']}" for t in talk
+        told = "".join((f"\nAn AI assistant wrote this note. It can tell you where to look, but it proves nothing: {t['text']}" if t.get("via")
+                        else f"\nA person from the company says, and this is true: {t['text']}") for t in talk
                        if t["by"] == "person" and "verdict" not in t)
         # The files come first and never change, so the model's provider can cache them for all agents.
         texts, tools = files(run.company, emit)
@@ -362,7 +364,7 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
         emit({"type": "talk", "entry": talk[-1]})
 
     if job["note"]:
-        say("person", job["note"])
+        say("person", job["note"], **({"via": job["via"]} if job.get("via") else {}))
     for _ in range(run.rounds or 1):
         try:
             who = "checker"
@@ -447,7 +449,7 @@ def approve(state: State) -> Command[Literal["check", "decide", "__end__"]]:
     answer = interrupt({"question": "Do you agree?", "decision": state["decision"]["answer"]})
     known = {r["id"]: r for r in state["requirements"]}
     if notes := {k: v for k, v in answer.get("notes", {}).items() if k in known and v.strip()}:
-        return Command(goto=[Send("check", _job(state, known[k], v.strip())) for k, v in notes.items()])
+        return Command(goto=[Send("check", _job(state, known[k], v.strip(), answer.get("via", ""))) for k, v in notes.items()])
     if changes := {k: v for k, v in answer.get("verdicts", {}).items() if k in known and v in ("met", "not_met", "missing")}:
         update = {}
         for k, v in changes.items():
