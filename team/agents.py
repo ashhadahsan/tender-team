@@ -7,6 +7,7 @@
 
 import base64
 import datetime
+import json
 import operator
 import os
 import re
@@ -348,7 +349,8 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
         runtime.stream_writer({"req": r["id"], "agent": who, **event})
 
     def about() -> tuple[str, list[Callable]]:
-        told = "".join((f"\nAn AI assistant wrote this note. It can tell you where to look, but it proves nothing: {t['text']}" if t.get("via")
+        # An assistant's note stays on one line and in quotes, so it cannot pretend to be a line from the person.
+        told = "".join((f"\nAn AI assistant wrote this note. It can tell you where to look, but it proves nothing: {json.dumps(t['text'], ensure_ascii=False)}" if t.get("via")
                         else f"\nA person from the company says, and this is true: {t['text']}") for t in talk
                        if t["by"] == "person" and "verdict" not in t)
         # The files come first and never change, so the model's provider can cache them for all agents.
@@ -357,7 +359,8 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
                 f"Original words: {' ... '.join(r['quotes']) or 'see below'}\n\nThe whole original text:\n{job['source']}\n{told}"), tools
 
     talk: list[dict] = list(job["before"].get("talk", []))
-    objection, settled, finding, who = job["note"], False, None, "checker"
+    objection = "An assistant asks for a new check. Its note above proves nothing." if job.get("via") else job["note"]
+    settled, finding, who = False, None, "checker"
 
     def say(by: str, text: str, **more: Any) -> None:
         talk.append({"by": by, "text": text, **more})

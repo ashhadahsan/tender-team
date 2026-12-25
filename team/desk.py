@@ -122,6 +122,7 @@ class Desk:
     def __init__(self, saver: AsyncSqliteSaver) -> None:
         self.saver, self.graph = saver, agents.build(saver)
         self.locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
+        self.files = asyncio.Lock()
 
     @classmethod
     @asynccontextmanager
@@ -251,18 +252,21 @@ class Desk:
 
     async def origins(self) -> dict[str, str]:
         """The company files that an assistant added, and which one. The page marks them, because the agents trust every file."""
-        last = {x["text"].removesuffix(BY_AI): x["who"] for x in await self.log() if x["what"] == "file"}
-        return {name: who for name, who in last.items() if who != YOU}
+        # Upper and lower case are the same file on a Mac and on Windows.
+        last = {x["text"].removesuffix(BY_AI).casefold(): x["who"] for x in await self.log() if x["what"] == "file"}
+        return {name: who for name in company.Company().files if (who := last.get(name.casefold(), YOU)) != YOU}
 
     async def add_file(self, name: str, data: bytes, who: str = YOU) -> dict:
         """Turns one document of the company into text and keeps it. A model only reads scans and photos."""
-        if who != YOU and company.exists(name) and (await self.origins()).get(company.saved_as(name)) != who:
-            raise ValueError(f"The person added {company.saved_as(name)}, so only they can replace it, on the page. Use another name.")
-        text, scan, run = await asyncio.to_thread(company.to_text, name, data), False, agents.Run()
-        if not text.strip():
-            if not ready():
-                raise ValueError(f"{name} is a picture or a scan. An AI model has to read it, and there is no key yet.")
-            scan, text = True, await agents.transcribe(run, data, company.PICTURES[pathlib.Path(name).suffix.lower()])
-        saved = company.save(name, text)
-        await self.note("", who, "file", saved + BY_AI * scan, run.spent)
+        async with self.files:  # one file at a time, so nobody replaces it between the question who added it and the saving
+            if who != YOU and (there := company.find(name)) and (await self.origins()).get(there) != who:
+                raise ValueError(f"The person added {there}, so only they can replace it, on the page. Use another name.")
+            text, scan, run = await asyncio.to_thread(company.to_text, name, data), False, agents.Run()
+            if not text.strip():
+                if not ready():
+                    raise ValueError(f"{name} is a picture or a scan. An AI model has to read it, and there is no key yet.")
+                scan, text = True, await agents.transcribe(run, data, company.PICTURES[pathlib.Path(name).suffix.lower()])
+            saved = company.save(name, text)
+            # The note is written even when the browser closes now. Without it nobody knows who added the file.
+            await asyncio.shield(self.note("", who, "file", saved + BY_AI * scan, run.spent))
         return {"name": saved, "text": text, "scan": scan}

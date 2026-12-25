@@ -65,6 +65,11 @@ def _row(cells: list[str]) -> str:
     return "| " + " | ".join(" ".join(c.split()) for c in cells) + " |"
 
 
+def _short(letters: int) -> None:
+    if letters > LETTERS:
+        raise ValueError("The text is too long. Add only the part that matters.")
+
+
 def _pdf(data: bytes) -> str:
     reader = pypdf.PdfReader(io.BytesIO(data))
     if reader.is_encrypted and not reader.decrypt(""):
@@ -75,6 +80,7 @@ def _pdf(data: bytes) -> str:
     for page in reader.pages:
         lines = (re.split(r"\s{3,}", line.strip()) for line in page.extract_text(extraction_mode="layout").splitlines())
         pages.append("\n".join(_row(cells) if len(cells) > 1 else cells[0] for cells in lines if cells[0]))
+        _short(sum(map(len, pages)))
     if sum(map(len, pages)) < 40 * len(pages):
         return ""  # a scan
     return "\n\n".join(p if len(p) > 20 else f"(Page {i} has no text. It may be a picture.)" for i, p in enumerate(pages, 1))
@@ -101,7 +107,7 @@ def _excel(data: bytes) -> str:
             value = int(value)
         return "" if value is None else str(value).removesuffix(" 00:00:00")
 
-    out, cells = [], 0
+    out, cells, letters = [], 0, 0
     for sheet in openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True):
         sheet.reset_dimensions()  # the size that the file claims can be wrong
         out.append(f"## {sheet.title}")
@@ -109,6 +115,8 @@ def _excel(data: bytes) -> str:
             cells += len(row) + 1
             if cells > CELLS:
                 raise ValueError("This Excel file has too many cells. Add only the part that matters.")
+            letters += sum(len(v) for v in row if isinstance(v, str))
+            _short(letters)
             if any(texts := [text(v) for v in row]):
                 out.append(_row(texts))
     return "\n".join(out)
@@ -148,21 +156,17 @@ def _path(name: str) -> pathlib.Path:
     return OWN / f"{stem}.md"
 
 
-def saved_as(name: str) -> str:
-    return _path(name).name
-
-
-def exists(name: str) -> bool:
-    return _path(name).exists()
+def find(name: str) -> str | None:
+    """The file that a document with this name would replace. Upper and lower case do not matter."""
+    return next((p.name for p in OWN.glob("*.md") if p.name.casefold() == _path(name).name.casefold()), None)
 
 
 def save(name: str, text: str) -> str:
     """Keeps the text of one document. The same name replaces the old text."""
     if len(text.strip()) < 10:
         raise ValueError(f"{name}: there is no text in it.")
-    if len(text) > LETTERS:
-        raise ValueError(f"{name}: the text is too long. Add only the part that matters.")
-    path = _path(name)
+    _short(len(text))
+    path = OWN / (find(name) or _path(name).name)
     OWN.mkdir(exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path.name
