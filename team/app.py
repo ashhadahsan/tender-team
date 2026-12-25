@@ -1,6 +1,6 @@
-"""The web server. It starts runs, streams what the agents do line by line, and takes the person's answer.
+"""The web server: the page, the stream of what the agents do, and the MCP server for Claude Code, all on one desk.
 
-Every step is saved in runs.db. Close the browser or restart the server, open the run again, and it goes on.
+Every step is saved in runs.db. Close the browser or restart the server, open the check again, and it goes on.
 It is made for one person on one computer: there is no login, so do not put it on the internet.
 """
 
@@ -8,11 +8,9 @@ import asyncio
 import json
 import logging
 import os
-import pathlib
 import re
 import secrets
 import time
-from collections import defaultdict
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from typing import Any
@@ -21,24 +19,23 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
-from langgraph.types import Command
 from pydantic import BaseModel
+from starlette.routing import Route
 
-from team import agents, ted
+from team import agents, company, mcp_server, ted
+from team.desk import NO_KEY, Answer, Desk, Emit, Result, ready
 
-ROOT = pathlib.Path(__file__).parent.parent
-SHOWN = ("notice", "requirements", "findings", "decision", "page", "approved")
+BIGGEST = 20_000_000  # bytes per file
 log = logging.getLogger("uvicorn.error")
-locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    async with AsyncSqliteSaver.from_conn_string(os.getenv("RUNS_DB", str(ROOT / "runs.db"))) as saver:
-        await saver.setup()
-        app.state.saver, app.state.graph = saver, agents.build(saver)
-        yield
+    async with Desk.open(os.getenv("RUNS_DB", str(company.ROOT / "runs.db"))) as desk:
+        server = mcp_server.build(desk)
+        app.state.desk, app.state.mcp = desk, server.streamable_http_app(stateless_http=True)
+        async with server.session_manager.run():
+            yield
 
 
 app = FastAPI(title="Tender team", lifespan=lifespan)
@@ -53,6 +50,11 @@ async def only_own_page(request: Request, call_next: Callable) -> Any:
     return await call_next(request)
 
 
+@app.exception_handler(ValueError)
+async def explain(_: Request, e: ValueError) -> JSONResponse:
+    return JSONResponse({"detail": str(e)}, 422)
+
+
 class Start(BaseModel):
     tender: str
 
@@ -62,17 +64,16 @@ class Wish(BaseModel):
     country: str = "DEU"
 
 
-class Answer(BaseModel):
-    approve: bool = False
-    notes: dict[str, str] = {}
-    verdicts: dict[str, agents.Verdict] = {}
+class After(BaseModel):
+    result: Result
 
 
-def ready() -> bool:
-    return any(os.getenv(k) for k in ("GOOGLE_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY"))
+class Typed(BaseModel):
+    name: str
+    text: str
 
 
-def lines(work: Callable[[Callable[[dict], None]], Any]) -> StreamingResponse:
+def lines(work: Callable[[Emit], Any]) -> StreamingResponse:
     """Runs the work and sends each event as one line of JSON, with the seconds since the start."""
 
     async def send() -> AsyncIterator[str]:
@@ -101,91 +102,102 @@ def lines(work: Callable[[Callable[[dict], None]], Any]) -> StreamingResponse:
     return StreamingResponse(send(), media_type="application/x-ndjson")
 
 
-def config(run_id: str) -> dict:
-    return {"configurable": {"thread_id": run_id}, "max_concurrency": 8}
+async def free(run_id: str) -> Desk:
+    if not re.fullmatch(ted.NUMBER.pattern + "-[0-9a-f]{8}", run_id):
+        raise HTTPException(404, "There is no such run")
+    desk: Desk = app.state.desk
+    for _ in range(20):  # After a page reload the old connection needs a moment to end.
+        if not desk.locks[run_id].locked():
+            return desk
+        await asyncio.sleep(0.1)
+    raise HTTPException(409, "The agents already work on this, in another window or for Claude Code. Open it again in a minute.")
 
 
 @app.get("/api/status")
 async def status() -> dict:
     run = agents.Run()
-    return {"ready": ready(), "worker": run.worker, "critic": run.critic, "limit": run.limit, "files": list(run.company.files)}
+    return {"ready": ready(), "worker": run.worker, "critic": run.critic, "limit": run.limit, "files": len(run.company.files),
+            "own": run.company.own}
 
 
-@app.get("/api/runs")
-async def runs() -> list[dict]:
-    query = "SELECT thread_id FROM checkpoints WHERE checkpoint_ns = '' GROUP BY thread_id ORDER BY MAX(checkpoint_id) DESC LIMIT 20"
-    async with app.state.saver.conn.execute(query) as cursor:
-        ids = [row[0] async for row in cursor]
-    out = []
-    for run_id in ids:
-        values = (await app.state.graph.aget_state(config(run_id))).values
-        if notice := values.get("notice"):
-            out.append({"id": run_id, "title": notice["title"], "buyer": notice["buyer"], "approved": bool(values.get("approved")),
-                        "answer": values.get("decision", {}).get("answer")})
-    return out
+@app.get("/api/record")
+async def record() -> dict:
+    return await app.state.desk.record()
 
 
 @app.post("/api/runs")
 async def start(body: Start) -> dict:
-    found = re.search(ted.NUMBER, body.tender)
-    if not found:
-        raise HTTPException(422, "A tender number looks like 893285-2026. You can also paste the link from ted.europa.eu.")
-    return {"id": f"{found.group()}-{secrets.token_hex(4)}"}
+    return {"id": new_id(body.tender)}
+
+
+def new_id(tender: str) -> str:
+    if not (found := re.search(ted.NUMBER, tender)):
+        raise ValueError("A tender number looks like 893285-2026. You can also paste the link from ted.europa.eu.")
+    return f"{found.group()}-{secrets.token_hex(4)}"
 
 
 @app.post("/api/runs/{run_id}/stream")
 async def stream(run_id: str, answer: Answer | None = None) -> StreamingResponse:
-    """Starts the run, continues it after a stop, or hands over the person's answer. A finished run only shows its state."""
-    if not re.fullmatch(ted.NUMBER.pattern + "-[0-9a-f]{8}", run_id):
-        raise HTTPException(404, "There is no such run")
-    for _ in range(20):  # After a page reload the old connection needs a moment to end.
-        if not locks[run_id].locked():
-            break
-        await asyncio.sleep(0.1)
-    else:
-        raise HTTPException(409, "This run is already open in another window")
-    graph = app.state.graph
+    desk = await free(run_id)
+    return lines(lambda emit: desk.go(run_id, answer, emit))
 
-    async def work(emit: Callable[[dict], None]) -> None:
-        async with locks[run_id]:
-            before = await graph.aget_state(config(run_id))
-            run = agents.Run(spent=before.values.get("spent", 0.0))
-            emit({"type": "company", "files": run.company.files, "worker": run.worker, "critic": run.critic})
-            if before.values:
-                emit({"type": "state", "state": {k: before.values[k] for k in SHOWN if k in before.values}})
-                emit({"type": "cost", "agent": "before", "usd": run.spent})
-            waiting = bool(before.interrupts)
-            if waiting and answer is None or before.values.get("approved"):
-                emit({"type": "end", "waiting": waiting})
-                return
-            if not ready() and not (answer and answer.approve):
-                raise ValueError("There is no key for an AI model yet. Put one into the file .env, the README shows how.")
-            first: Any = {"number": run_id.rsplit("-", 1)[0]}
-            if waiting:
-                first = Command(resume=answer.model_dump())
-            elif before.values:
-                first = None  # goes on where it stopped
-            async for part in graph.astream(first, config(run_id), context=run, stream_mode=["custom", "updates"], version="v2"):
-                if part["type"] == "custom":
-                    emit(part["data"])
-                    continue
-                for step in part["data"].values():
-                    if isinstance(step, dict) and (state := {k: step[k] for k in SHOWN if k in step}):
-                        emit({"type": "state", "state": state})
-            emit({"type": "end", "waiting": bool((await graph.aget_state(config(run_id))).interrupts)})
 
-    return lines(work)
+@app.post("/api/runs/{run_id}/draft/{req}")
+async def draft(run_id: str, req: str) -> StreamingResponse:
+    desk = await free(run_id)
+    return lines(lambda emit: desk.draft(run_id, req, emit))
+
+
+@app.post("/api/runs/{run_id}/result")
+async def result(run_id: str, body: After) -> dict:
+    await (await free(run_id)).result(run_id, body.result)
+    return {"result": body.result}
+
+
+@app.get("/api/company")
+async def company_files() -> dict:
+    c = company.Company()
+    return {"own": c.own, "files": c.files}
+
+
+@app.post("/api/company")
+async def write_file(body: Typed) -> dict:
+    return await app.state.desk.add_file(company.typed(body.name), body.text.encode())
+
+
+@app.put("/api/company/{name}")
+async def add_file(name: str, request: Request) -> dict:
+    data = bytearray()
+    async for part in request.stream():
+        data += part
+        if len(data) > BIGGEST:
+            raise HTTPException(413, f"{name} is bigger than 20 MB.")
+    return await app.state.desk.add_file(name, bytes(data))
+
+
+@app.delete("/api/company/{name}")
+async def remove_file(name: str) -> dict:
+    company.remove(name)
+    return await company_files()
 
 
 @app.post("/api/scout")
 async def scout(body: Wish) -> StreamingResponse:
-    async def work(emit: Callable[[dict], None]) -> None:
+    async def work(emit: Emit) -> None:
         if not ready():
-            raise ValueError("There is no key for an AI model yet. Put one into the file .env, the README shows how.")
+            raise ValueError(NO_KEY)
         emit({"type": "picks", "picks": await agents.scout(agents.Run(), body.wish[:500], emit, body.country)})
 
     return lines(work)
 
 
-if (ROOT / "web" / "dist").exists():
-    app.mount("/", StaticFiles(directory=ROOT / "web" / "dist", html=True))
+class ToMcp:
+    """Claude Code talks to /mcp. The MCP app is made new on every start, so the request is only handed over here."""
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        await app.state.mcp(scope, receive, send)
+
+
+app.router.routes.append(Route("/mcp", endpoint=ToMcp()))
+if (company.ROOT / "web" / "dist").exists():
+    app.mount("/", StaticFiles(directory=company.ROOT / "web" / "dist", html=True))

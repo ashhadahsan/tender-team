@@ -2,8 +2,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Evidence, type Answer } from "./Evidence.tsx";
 import { Flow, StepDetails, isStep } from "./Flow.tsx";
-import { Button, Problem, Sign, date, money, result } from "./parts.tsx";
-import type { Line, Lot, Requirement, Run } from "./run.ts";
+import { Button, Problem, ResultPicker, Sign, date, money, result } from "./parts.tsx";
+import type { Line, Lot, Requirement, Result, Run } from "./run.ts";
 
 const wideQuery = matchMedia("(min-width: 1080px)");
 const useWide = () => useSyncExternalStore((on) => { wideQuery.addEventListener("change", on); return () => wideQuery.removeEventListener("change", on); }, () => wideQuery.matches);
@@ -35,7 +35,7 @@ function TenderHead({ run, recording }: { run: Run; recording: boolean }) {
   );
 }
 
-function DecisionSheet({ run, onPick, onApprove }: { run: Run; onPick: (id: string) => void; onApprove?: () => void }) {
+function DecisionSheet({ run, onPick, onApprove, onResult }: { run: Run; onPick: (id: string) => void; onApprove?: () => void; onResult?: (r: Result) => void }) {
   // The writer may forget to say that a point is open. The button never does.
   const refs = (line: Line) => line.refs.map((id) => {
     const open = run.findings[id] && !run.findings[id].settled;
@@ -61,7 +61,10 @@ function DecisionSheet({ run, onPick, onApprove }: { run: Run; onPick: (id: stri
             </div>
           )}
           {approved ? (
-            <p className="stamp w-fit px-5 py-2 text-center text-xl leading-tight font-extrabold">Approved<span className="block text-sm font-semibold">{date(approved.at)}</span></p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <p className="stamp w-fit px-5 py-2 text-center text-xl leading-tight font-extrabold">Approved<span className="block text-sm font-semibold">{date(approved.at)}</span></p>
+              {onResult && <div><p className="mb-1 text-sm text-soft">What became of it?</p><ResultPicker value={run.result} label="What became of it?" onChange={onResult} /></div>}
+            </div>
           ) : onApprove && (
             <div className="flex flex-wrap items-center gap-4">
               <Button look="stamp" onClick={onApprove}>Approve this decision</Button>
@@ -99,32 +102,36 @@ function Row({ run, need, open, onOpen, children }: { run: Run; need: Requiremen
   );
 }
 
-export function RunView({ run, recording, onAnswer, onAgain }: { run: Run; recording: boolean; onAnswer: (a: Answer) => void; onAgain: () => void }) {
-  const [picked, setPicked] = useState<string | null>(null);
+export function RunView({ run, recording, first, onAnswer, onAgain, onDraft, onResult }: {
+  run: Run; recording: boolean; first?: string; onAnswer: (a: Answer) => void; onAgain: () => void; onDraft?: (req: string) => void; onResult?: (r: Result) => void;
+}) {
+  const [picked, setPicked] = useState<string | null>(first ?? null);
   const wide = useWide();
   const needs = run.requirements ?? [];
   const { decision } = run;
 
   // On a wide screen the proof is never empty: first the first answer, and at the end the first problem.
   const problem = decision && [...decision.stop, ...decision.fix, ...decision.look][0];
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(!!first);
   const [view, setView] = useState<"list" | "flow">("list");
   const shownId = touched ? picked : wide ? problem ?? Object.keys(run.findings)[0] ?? null : null;
   const pick = (id: string | null) => { setTouched(true); setPicked(id); };
   const need = needs.find((r) => r.id === shownId);
   const jump = (id: string) => { pick(id); requestAnimationFrame(() => document.getElementById("requirements")?.scrollIntoView({ behavior: "smooth", block: "start" })); };
+  const here = !!first && !!needs.length;
+  useEffect(() => { if (here) document.getElementById("requirements")?.scrollIntoView({ block: "start" }); }, [here]);
   useEffect(() => { if (run.notice) document.title = `${run.notice.title} | Tender team`; }, [run.notice]);
 
   const checked = needs.filter((r) => run.findings[r.id] && !run.working[r.id]).length;
-  const canAnswer = recording ? "recording" : run.waiting && !run.going ? "yes" : "busy";
-  const proof = need ? <Evidence key={need.id} run={run} need={need} canAnswer={canAnswer} onAnswer={onAnswer} />
+  const canAnswer = recording ? "recording" : (run.waiting || run.approved) && !run.going ? "yes" : "busy";
+  const proof = need ? <Evidence key={need.id} run={run} need={need} canAnswer={canAnswer} onAnswer={onAnswer} onDraft={onDraft} />
     : view === "flow" && isStep(shownId) ? <StepDetails run={run} step={shownId} /> : null;
   if (!run.notice) return run.error ? <Problem>{run.error}</Problem> : <p className="flex items-center gap-3 text-lg"><span className="busy" />Getting the tender from the EU's database</p>;
   return (
     <div className="space-y-8">
       <TenderHead run={run} recording={recording} />
       {run.error && <Problem>{run.error} {!recording && <button type="button" className="ml-2 font-semibold underline underline-offset-4" onClick={onAgain}>Continue</button>}</Problem>}
-      <DecisionSheet run={run} onPick={jump} onApprove={run.waiting && !run.going ? () => onAnswer({ approve: true }) : undefined} />
+      <DecisionSheet run={run} onPick={jump} onApprove={run.waiting && !run.going ? () => onAnswer({ approve: true }) : undefined} onResult={onResult} />
       {needs.length ? (
         <div className={`grid items-start gap-8 ${view === "flow" ? "grid-cols-[minmax(0,1fr)] min-[1080px]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)] min-[1080px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"}`}>
           <section id="requirements" className="scroll-mt-4">

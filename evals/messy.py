@@ -6,7 +6,7 @@ The right answers stay the same. Every misleading file says itself that it is ol
 import pathlib
 import random
 
-from team.company import FOLDER
+from team.company import SAMPLE
 
 MISLEADING = {
     "versicherung_bestaetigung_2024.md": """# Betriebs- und Berufshaftpflicht, Bestätigung 2024
@@ -71,7 +71,7 @@ CLIENTS = ["Stadtwerke Beispielstadt", "Verkehrsbetriebe Musterland", "Stadt Neu
 
 def build(folder: pathlib.Path, notes: int = 130) -> pathlib.Path:
     folder.mkdir(parents=True, exist_ok=True)
-    for source in FOLDER.glob("*.md"):
+    for source in SAMPLE.glob("*.md"):
         (folder / source.name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     for name, text in MISLEADING.items():
         (folder / name).write_text(text, encoding="utf-8")

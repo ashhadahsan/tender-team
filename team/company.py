@@ -1,9 +1,24 @@
-"""The company's own documents: a folder of text files the agents may read, never change."""
+"""The company's own documents. The agents may read them, never change them.
 
+Your files are turned into text and kept in my-company/, which Git ignores. As long as that folder is empty,
+the made-up example company in company/ is used.
+"""
+
+import io
 import pathlib
 import re
+import xml.etree.ElementTree as ET
+import zipfile
 
-FOLDER = pathlib.Path(__file__).parent.parent / "company"
+import openpyxl
+import pypdf
+from defusedxml.ElementTree import fromstring  # openpyxl uses defusedxml too when it is installed
+
+ROOT = pathlib.Path(__file__).parent.parent
+SAMPLE = ROOT / "company"
+OWN = ROOT / "my-company"
+UNPACKED = 100_000_000  # Word and Excel files are zip files: a small one can unpack to many gigabytes.
+PICTURES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".pdf": "application/pdf"}
 
 
 def _words(text: str) -> set[str]:
@@ -17,7 +32,9 @@ def flat(text: str) -> str:
 
 
 class Company:
-    def __init__(self, folder: pathlib.Path = FOLDER) -> None:
+    def __init__(self, folder: pathlib.Path | None = None) -> None:
+        folder = folder or (OWN if any(OWN.glob("*.md")) else SAMPLE)
+        self.own = folder == OWN
         self.files = {p.name: p.read_text(encoding="utf-8") for p in sorted(folder.glob("*.md"))}
         if not self.files:
             raise FileNotFoundError(f"No .md files in {folder}")
@@ -39,3 +56,98 @@ class Company:
 
     def has(self, name: str, quote: str) -> bool:
         return len(flat(quote)) > 3 and flat(quote) in flat(self.files.get(name, ""))
+
+
+# ---------------------------------------------------------------- from a PDF, Word or Excel file to text
+
+def _row(cells: list[str]) -> str:
+    return "| " + " | ".join(" ".join(c.split()) for c in cells) + " |"
+
+
+def _pdf(data: bytes) -> str:
+    reader = pypdf.PdfReader(io.BytesIO(data))
+    if reader.is_encrypted and not reader.decrypt(""):
+        raise ValueError("This PDF has a password. Save it without one and add it again.")
+    pages = []
+    for page in reader.pages:
+        lines = (re.split(r"\s{3,}", line.strip()) for line in page.extract_text(extraction_mode="layout").splitlines())
+        pages.append("\n".join(_row(cells) if len(cells) > 1 else cells[0] for cells in lines if cells[0]))
+    if sum(map(len, pages)) < 40 * len(pages):
+        return ""  # a scan
+    return "\n\n".join(p if len(p) > 20 else f"(Page {i} has no text. It may be a picture.)" for i, p in enumerate(pages, 1))
+
+
+def _word(data: bytes) -> str:
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+    def text(node: ET.Element) -> str:
+        return "".join(t.text or "" if t.tag == w + "t" else " " for t in node.iter() if t.tag in (w + "t", w + "tab", w + "br"))
+
+    out = []
+    for part in fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml"), forbid_dtd=True).iterfind(w + "body/*"):
+        if part.tag == w + "tbl":
+            out += [_row([text(cell) for cell in row.iterfind(w + "tc")]) for row in part.iterfind(w + "tr")]
+        elif line := text(part).strip():
+            out.append(line)
+    return "\n".join(out)
+
+
+def _excel(data: bytes) -> str:
+    def text(value: object) -> str:
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        return "" if value is None else str(value).removesuffix(" 00:00:00")
+
+    out = []
+    for sheet in openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True):
+        rows = [[text(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+        out += [f"## {sheet.title}", *(_row(r) for r in rows if any(r))]
+    return "\n".join(out)
+
+
+def to_text(name: str, data: bytes) -> str:
+    """The text of a file. Empty means it is a picture or a scan, so a model has to read it."""
+    kind = pathlib.Path(name).suffix.lower()
+    if kind in (".md", ".txt", ".csv"):
+        try:
+            return data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return data.decode("cp1252", errors="replace")  # old Windows files
+    read = {".pdf": _pdf, ".docx": _word, ".xlsx": _excel}.get(kind)
+    if not read and kind not in PICTURES:
+        raise ValueError(f"{name}: only PDF, Word (.docx), Excel (.xlsx), text files and pictures (.png, .jpg) can be read.")
+    try:
+        if kind in (".docx", ".xlsx") and sum(f.file_size for f in zipfile.ZipFile(io.BytesIO(data)).infolist()) > UNPACKED:
+            raise ValueError("This file is too big when it is unpacked.")
+        return read(data) if read else ""
+    except ValueError as e:
+        raise ValueError(f"{name}: {e}") from e
+    except Exception as e:  # Broken files fail in many ways inside the libraries.
+        raise ValueError(f"{name} is damaged or not a real {kind} file.") from e
+
+
+def typed(name: str) -> str:
+    """The file name for a text that somebody typed or copied. "Police", "Police.md" and "Police.pdf" are the same paper."""
+    p = pathlib.PurePath(name)
+    return f"{p.stem if p.suffix.lower() in ('.md', '.txt', '.csv', '.docx', '.xlsx', *PICTURES) else name}.txt"
+
+
+def _path(name: str) -> pathlib.Path:
+    stem = re.sub(r"[^\w -]+", "-", pathlib.PurePath(name.replace("\\", "/")).stem).strip(" -")[:80]
+    if not stem:
+        raise ValueError("The file needs a name.")
+    return OWN / f"{stem}.md"
+
+
+def save(name: str, text: str) -> str:
+    """Keeps the text of one document. The same name replaces the old text."""
+    if len(text.strip()) < 10:
+        raise ValueError(f"{name}: there is no text in it.")
+    path = _path(name)
+    OWN.mkdir(exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path.name
+
+
+def remove(name: str) -> None:
+    _path(name).unlink(missing_ok=True)

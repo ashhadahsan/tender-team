@@ -5,6 +5,7 @@ description = "A team of AI agents that reads EU public tenders and tells a comp
 requires-python = ">=3.13"
 license = "MIT"
 dependencies = [
+  "defusedxml>=0.7.1",
   "fastapi",
   "httpx",
   "langchain",
@@ -13,6 +14,8 @@ dependencies = [
   "langgraph",
   "langgraph-checkpoint-sqlite",
   "mcp>=2",
+  "openpyxl>=3.1.5",
+  "pypdf>=7.4.2",
   "uvicorn",
 ]
 

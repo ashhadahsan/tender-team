@@ -51,3 +51,10 @@ test("opening a saved run again does not count its cost twice", () => {
   assert.equal(play([saved, { type: "end", waiting: true }, saved]).usd, 0.1);
   assert.equal(play([saved, { type: "cost", agent: "writer", usd: 0.5 }]).usd, 0.6);
 });
+
+test("the result and a new paper change nothing else", () => {
+  const run = step({ ...empty, waiting: true }, { type: "after", result: "won", drafts: {} });
+  assert.deepEqual([run.result, run.going, run.waiting], ["won", false, true]);
+  const paper = { kind: "email", to: "The insurer", title: "T", text: "X", check: [] } as const;
+  assert.equal(step(run, { type: "draft", req: "R1", draft: { ...paper, check: [] } }).drafts.R1?.to, "The insurer");
+});

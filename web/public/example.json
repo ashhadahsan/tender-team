@@ -1,0 +1,263 @@
+{
+ "example": true,
+ "tenders": [
+  {
+   "id": "0",
+   "number": "0",
+   "title": "Chatbot für die Bürgerdienste",
+   "buyer": "Stadt Musterhausen",
+   "deadline": "2027-01-08 12:00",
+   "value": 240000,
+   "answer": "only_if",
+   "approved": true,
+   "result": "open",
+   "open": 2
+  },
+  {
+   "id": "1",
+   "number": "1",
+   "title": "App für Fahrgastinformationen",
+   "buyer": "Verkehrsbetriebe Beispielstadt",
+   "deadline": "2027-01-19 10:00",
+   "value": 410000,
+   "answer": "only_if",
+   "approved": false,
+   "result": "open",
+   "open": 1
+  },
+  {
+   "id": "2",
+   "number": "2",
+   "title": "Wissensplattform für die Verwaltung",
+   "buyer": "Landkreis Neuland",
+   "deadline": "2026-12-04 12:00",
+   "value": 320000,
+   "answer": "yes",
+   "approved": true,
+   "result": "submitted",
+   "open": 0
+  },
+  {
+   "id": "3",
+   "number": "3",
+   "title": "Pflege der Webseiten",
+   "buyer": "Hochschule Musterberg",
+   "deadline": "2026-11-20 12:00",
+   "value": 95000,
+   "answer": "yes",
+   "approved": true,
+   "result": "won",
+   "open": 0
+  },
+  {
+   "id": "4",
+   "number": "4",
+   "title": "Digitales Archiv mit Suche",
+   "buyer": "Stadtwerke Beispielstadt",
+   "deadline": "2026-11-12 09:00",
+   "value": 180000,
+   "answer": "yes",
+   "approved": true,
+   "result": "won",
+   "open": 0
+  },
+  {
+   "id": "5",
+   "number": "5",
+   "title": "Portal für Bauanträge",
+   "buyer": "Stadt Neudorf",
+   "deadline": "2026-11-05 12:00",
+   "value": null,
+   "answer": "yes",
+   "approved": true,
+   "result": "lost",
+   "open": 0
+  },
+  {
+   "id": "6",
+   "number": "6",
+   "title": "Einführung eines SAP-Moduls",
+   "buyer": "Klinikum Musterhausen",
+   "deadline": "2026-12-15 12:00",
+   "value": 1900000,
+   "answer": "no",
+   "approved": true,
+   "result": "skipped",
+   "open": 0
+  },
+  {
+   "id": "7",
+   "number": "7",
+   "title": "Rahmenvertrag Softwareentwicklung",
+   "buyer": "Zweckverband IT Beispielland",
+   "deadline": "2026-12-18 11:00",
+   "value": 2400000,
+   "answer": "no",
+   "approved": false,
+   "result": "open",
+   "open": 0
+  }
+ ],
+ "problems": [
+  {
+   "run": "0",
+   "tender": "Chatbot für die Bürgerdienste",
+   "buyer": "Stadt Musterhausen",
+   "deadline": "2027-01-08 12:00",
+   "req": "R3",
+   "title": "Insurance for financial loss",
+   "reason": "The policy covers 2 million euros.",
+   "fix": "Ask the insurer for the confirmation of 3 million euros, promised in November.",
+   "unsure": false,
+   "drafted": true
+  },
+  {
+   "run": "0",
+   "tender": "Chatbot für die Bürgerdienste",
+   "buyer": "Stadt Musterhausen",
+   "deadline": "2027-01-08 12:00",
+   "req": "R4",
+   "title": "Statement on the minimum wage",
+   "reason": "No file says anything about this.",
+   "fix": "",
+   "unsure": false,
+   "drafted": false
+  },
+  {
+   "run": "1",
+   "tender": "App für Fahrgastinformationen",
+   "buyer": "Verkehrsbetriebe Beispielstadt",
+   "deadline": "2027-01-19 10:00",
+   "req": "R4",
+   "title": "A named project lead with a certificate",
+   "reason": "No file says anything about this.",
+   "fix": "Name the project lead and add the certificate.",
+   "unsure": false,
+   "drafted": false
+  }
+ ],
+ "numbers": {
+  "checked": 8,
+  "possible": 6,
+  "sent": 4,
+  "won": 2,
+  "lost": 1,
+  "win_rate": 0.67,
+  "soon": 1,
+  "won_eur": 275000,
+  "waiting_eur": 320000,
+  "gaps": [
+   {
+    "kind": "Insurance",
+    "tenders": [
+     "Chatbot für die Bürgerdienste",
+     "Rahmenvertrag Softwareentwicklung"
+    ]
+   },
+   {
+    "kind": "Other financial requirement",
+    "tenders": [
+     "Chatbot für die Bürgerdienste"
+    ]
+   },
+   {
+    "kind": "Staff qualifications",
+    "tenders": [
+     "App für Fahrgastinformationen"
+    ]
+   },
+   {
+    "kind": "References for similar services",
+    "tenders": [
+     "Einführung eines SAP-Moduls"
+    ]
+   },
+   {
+    "kind": "Yearly turnover",
+    "tenders": [
+     "Einführung eines SAP-Moduls"
+    ]
+   },
+   {
+    "kind": "Average turnover",
+    "tenders": [
+     "Rahmenvertrag Softwareentwicklung"
+    ]
+   }
+  ],
+  "answers": 26,
+  "changed_by_team": 3,
+  "wrong_quotes": 1,
+  "answers_seen": 18,
+  "changed_by_you": 1,
+  "solved": 1,
+  "usd": 0.72,
+  "usd_each": 0.09
+ },
+ "log": [
+  {
+   "at": "2026-12-28T08:12:00Z",
+   "run": "0",
+   "who": "Claude Code",
+   "what": "draft",
+   "text": "Bestätigung der Deckungssumme",
+   "tender": "Chatbot für die Bürgerdienste"
+  },
+  {
+   "at": "2026-12-28T08:10:00Z",
+   "run": "0",
+   "who": "you",
+   "what": "approved",
+   "text": "only_if",
+   "tender": "Chatbot für die Bürgerdienste"
+  },
+  {
+   "at": "2026-12-28T08:02:00Z",
+   "run": "1",
+   "who": "Claude Code",
+   "what": "checked",
+   "text": "only_if",
+   "tender": "App für Fahrgastinformationen"
+  },
+  {
+   "at": "2026-12-22T15:40:00Z",
+   "run": "3",
+   "who": "you",
+   "what": "result",
+   "text": "won",
+   "tender": "Pflege der Webseiten"
+  },
+  {
+   "at": "2026-12-21T09:05:00Z",
+   "run": "5",
+   "who": "you",
+   "what": "result",
+   "text": "lost",
+   "tender": "Portal für Bauanträge"
+  },
+  {
+   "at": "2026-12-15T16:20:00Z",
+   "run": "6",
+   "who": "you",
+   "what": "result",
+   "text": "skipped",
+   "tender": "Einführung eines SAP-Moduls"
+  },
+  {
+   "at": "2026-12-03T11:31:00Z",
+   "run": "2",
+   "who": "you",
+   "what": "result",
+   "text": "submitted",
+   "tender": "Wissensplattform für die Verwaltung"
+  },
+  {
+   "at": "2026-12-02T14:03:00Z",
+   "run": "2",
+   "who": "you",
+   "what": "looked again",
+   "text": "Turnover of 500,000 euros: not met, now met",
+   "tender": "Wissensplattform für die Verwaltung"
+  }
+ ]
+}

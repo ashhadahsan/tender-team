@@ -5,6 +5,7 @@
                       +------------------------- a person sends answers back -------------+
 """
 
+import base64
 import datetime
 import operator
 import os
@@ -96,6 +97,18 @@ class Page(BaseModel):
     todo: list[Line] = Field(description="What must be done before the deadline, the most urgent first. May be empty")
 
 
+class Draft(BaseModel):
+    work: str = Field(description="Think here first: who can solve it, what the files prove, what is missing. Nobody reads this")
+    kind: Literal["statement", "email", "none"]
+    to: str = Field(description="Who gets it, for example 'The insurer' or 'The buyer, signed by your managing director'")
+    title: str = Field(description="The headline of the statement or the subject of the email")
+    text: str = Field(description="The complete text, ready to use")
+
+
+class Copy(BaseModel):
+    text: str = Field(description="All text of the document, copied exactly. One table row per line, its cells with | between them")
+
+
 class Pick(BaseModel):
     number: str
     fit: int = Field(ge=0, le=100, description="How well the tender fits the company")
@@ -140,6 +153,20 @@ WRITER = """You write the first page a manager reads about a public tender. The 
 - Use only the checked requirements you get. Every sentence names the ids it is based on.
 - Simple English, short sentences, real numbers. No praise, no filler.
 - Do not write that something is certain when it is marked as open.""" + SAFE
+
+FIXER = """You help a company to solve ONE open problem before the deadline of a public tender.
+Write the one paper that helps most, in the language of the tender, complete and ready to use:
+- statement: a declaration the company signs itself. Only when the buyer accepts that and no file says the opposite.
+- email: a short, polite message to the person who can deliver the missing paper, for example the insurer, a former
+  client or the tax office. Say exactly what the paper must contain, and ask for it some days before the deadline.
+- none: when no paper can solve it. Then the text says why, in one simple English sentence.
+Every fact about the company must be in its files. Where a fact is missing, write [BITTE ERGÄNZEN: what is missing], or the
+same in the language of the tender. Never invent a name, number, date, client or project.
+A person signs this and is liable for it. So never confirm that something is fulfilled or that a minimum is reached when the
+files do not prove it: make that sentence a gap to fill, too. The text does not repeat the title. "to" is in simple English.""" + SAFE
+
+SCRIBE = """You copy a scanned document as text. Copy every word, number and date exactly as it is printed, also when it looks
+wrong. Do not summarize, translate or explain. Write [unreadable] where you cannot read something.""" + SAFE
 
 SCOUT = """You find public tenders that fit one company. Search several times with different German search words, because
 buyers use different names for the same thing. Then pick the best ones, at most 5, the best first.
@@ -187,7 +214,7 @@ def _same(quote: str, text: str) -> bool:
     return len(flat(quote)) > 3 and flat(quote) in flat(text)
 
 
-async def ask[T: BaseModel](run: Run, agent: str, prompt: str, task: str, answer: type[T], emit: Callable[[dict], None],
+async def ask[T: BaseModel](run: Run, agent: str, prompt: str, task: str | list[dict], answer: type[T], emit: Callable[[dict], None],
                             tools: list[Callable] | None = None, steps: int = LOOKUPS + 4) -> T:
     """Starts one agent with a fresh context and returns its answer in a fixed form."""
     if run.spent >= run.limit:
@@ -252,7 +279,7 @@ class State(TypedDict, total=False):
     findings: Annotated[dict[str, dict], merge]
     decision: dict
     page: dict
-    approved: dict
+    approved: dict | None
     spent: Annotated[float, operator.add]
 
 
@@ -377,6 +404,10 @@ async def check(job: Job, runtime: Runtime[Run]) -> dict:
     return {"findings": {r["id"]: result}, "spent": paid[0]}
 
 
+def say_result(finding: dict) -> str:
+    return finding["verdict"].replace("_", " ") if finding["settled"] else "open"
+
+
 def decide(state: State) -> dict:
     """The rule. No model decides this."""
     stop, fix, look = [], [], []
@@ -440,6 +471,36 @@ def build(checkpointer: Any = None) -> Any:
     g.add_edge("decide", "write")
     g.add_edge("write", "approve")
     return g.compile(checkpointer=checkpointer)
+
+
+def strange_numbers(text: str, sources: list[str]) -> list[str]:
+    """Numbers and dates in a draft that are in none of its sources. Numbers below 10 are not checked, lists are full of them."""
+
+    def parts(t: str) -> set[int]:
+        return {int(re.sub(r"\D", "", n)) for n in re.findall(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+", t)}
+
+    known = parts("\n".join(sources))
+    shown = re.findall(r"\d(?:[\d.,/-]*\d)?", text)
+    return list(dict.fromkeys(s for s in shown if any(n >= 10 and n not in known for n in parts(s))))
+
+
+async def draft(run: Run, state: State, req: str, emit: Callable[[dict], None]) -> dict:
+    """Writes the paper that can solve one open problem. A person reads, signs and sends it, the agents cannot."""
+    need = next(r for r in state["requirements"] if r["id"] == req)
+    job, finding = _job(state, need), state["findings"][req]
+    emit({"type": "agent", "agent": "fixer", "text": f"writes a paper for {req}"})
+    texts, tools = files(run.company, emit)
+    problem = {k: finding[k] for k in ("verdict", "reason", "fix")}
+    got = await ask(run, "fixer", FIXER, f"The company's files:\n{texts}\n\n{job['facts']}\nToday: {run.today}\n\n"
+                    f"Requirement: {need['question']}\nThe whole original text:\n{job['source']}\n\nThe open problem: {problem}", Draft, emit, tools)
+    sources = [*run.company.files.values(), job["source"], job["facts"], run.today]
+    return {**got.model_dump(exclude={"work"}), "check": strange_numbers(got.text, sources) if got.kind != "none" else []}
+
+
+async def transcribe(run: Run, data: bytes, mime: str) -> str:
+    """Reads a scan or a photo. The person is asked to compare it, because the agents will trust every number in it."""
+    block = {"type": "file" if mime == "application/pdf" else "image", "base64": base64.b64encode(data).decode(), "mime_type": mime}
+    return (await ask(run, "scribe", SCRIBE, [{"type": "text", "text": "Copy this document."}, block], Copy, lambda e: None)).text
 
 
 async def scout(run: Run, wish: str, emit: Callable[[dict], None], country: str = "DEU") -> list[dict]:

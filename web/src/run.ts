@@ -17,12 +17,17 @@ export type Line = { text: string; refs: string[] };
 export type Page = { headline: string; summary: Line[]; todo: Line[] };
 export type Decision = { answer: "yes" | "no" | "only_if" | "unknown"; stop: string[]; fix: string[]; look: string[] };
 export type Pick = { number: string; title: string; buyer: string; deadline: string; value: number | null; fit: number; why: string; risk: string };
+/** A paper the fixer wrote for one open problem. check: numbers in it that no document knows. */
+export type Draft = { kind: "statement" | "email" | "none"; to: string; title: string; text: string; check: string[] };
+export type Result = "open" | "submitted" | "won" | "lost" | "skipped";
 type Saved = Partial<{
-  notice: Notice; requirements: Requirement[]; findings: Record<string, Finding>; decision: Decision; page: Page; approved: { at: string };
+  notice: Notice; requirements: Requirement[]; findings: Record<string, Finding>; decision: Decision; page: Page; approved: { at: string } | null;
 }>;
 
 export type Event = { t?: number } & (
   | { type: "company"; files: Record<string, string>; worker?: string; critic?: string }
+  | { type: "after"; result: Result; drafts?: Record<string, Draft> }
+  | { type: "draft"; req: string; draft: Draft }
   | { type: "state"; state: Saved }
   | { type: "agent" | "tool"; agent: string; req?: string; text: string }
   | { type: "talk"; agent: string; req: string; entry: Turn }
@@ -51,9 +56,11 @@ export type Run = Saved & {
   going: boolean;
   error: string;
   picks?: Pick[];
+  result: Result; // what became of the tender
+  drafts: Record<string, Draft>;
 };
 
-export const empty: Run = { findings: {}, files: {}, working: {}, now: "", doing: "", steps: {}, usd: 0, seconds: 0, waiting: false, going: false, error: "" };
+export const empty: Run = { result: "open", drafts: {}, findings: {}, files: {}, working: {}, now: "", doing: "", steps: {}, usd: 0, seconds: 0, waiting: false, going: false, error: "" };
 
 const drop = <T,>(from: Record<string, T>, key: string) => Object.fromEntries(Object.entries(from).filter(([k]) => k !== key));
 
@@ -64,6 +71,10 @@ export function step(run: Run, e: Event): Run {
       return { ...next, files: e.files, worker: e.worker, critic: e.critic };
     case "state":
       return { ...next, ...e.state, findings: { ...run.findings, ...e.state.findings }, now: e.state.page ? "" : run.now };
+    case "after":
+      return { ...next, going: run.going, result: e.result, drafts: e.drafts ?? run.drafts };
+    case "draft":
+      return { ...next, drafts: { ...run.drafts, [e.req]: e.draft } };
     case "agent":
     case "tool": {
       if (!e.req) return { ...next, now: `The ${e.agent} ${e.text}`, doing: e.agent };
@@ -90,6 +101,15 @@ export function step(run: Run, e: Event): Run {
     case "error":
       return { ...next, going: false, error: e.text, now: "", doing: "", working: {} };
   }
+}
+
+/** One plain request. A problem comes back as an error with the server's own words. */
+export async function call<T>(url: string, method = "GET", body?: unknown): Promise<T> {
+  const raw = body instanceof Blob;
+  const answer = await fetch(url, { method, body: body === undefined ? undefined : raw ? body : JSON.stringify(body), headers: body === undefined || raw ? {} : { "content-type": "application/json" } });
+  const got = await answer.json().catch(() => null);
+  if (!answer.ok) throw new Error(typeof got?.detail === "string" ? got.detail : "The server does not answer. Is it running?");
+  return got;
 }
 
 /** Sends a request and hands over the answer line by line while it arrives. */

@@ -20,7 +20,9 @@ uv run uvicorn team.app:app
 
 Open http://127.0.0.1:8000. The recorded run also works there without a key. You need [uv](https://docs.astral.sh/uv/) and Node 24 or newer.
 
-For your own runs, copy `.env.example` to `.env`, put in a Google or OpenAI key, and start it with `uv run --env-file .env uvicorn team.app:app`. Then replace the files in `company/` with your own documents, as text files ending in `.md`.
+For your own runs, copy `.env.example` to `.env`, put in a Google or OpenAI key, and start it with `uv run --env-file .env uvicorn team.app:app`.
+
+Then open "Your company" and drop in your papers: PDF, Word, Excel, text or photos. An AI model reads scans, and the page asks you to compare the numbers. Only the text is kept, in the folder `my-company/`, which Git ignores. Until your first file is in, the agents work for a made-up example company.
 
 **Your documents go to the AI company whose key you use.** One run costs about 5 to 15 US cents with Gemini 3.8 Flash (December 2026) and stops at the limit in `RUN_LIMIT_USD`.
 
@@ -45,6 +47,16 @@ For your own runs, copy `.env.example` to `.env`, put in a Google or OpenAI key,
 
 Built with LangGraph, LangChain, FastAPI, React and Tailwind.
 
+## After the check
+
+![The track record: win rate, offers, deadlines, cost, and what stops the company most](docs/record.png)
+
+- **Open problems.** One list of everything that can still be solved, the nearest deadline first. An agent writes the paper that helps most: a statement to sign, or an email to the insurer. What your files do not prove becomes a gap to fill, and code marks every number that is in none of your files. You sign and send it yourself. Then the point is checked again.
+- **Track record.** Offer sent, won, lost, or no offer, and a log of who did what.
+- **Numbers.** Win rate, value, deadlines, cost per tender and what stops you most. Also how often you had to correct the agents, so you know how far to trust them. Plain code counts them.
+
+The picture shows a made-up example. [Open it in your browser](https://ashhadahsan.github.io/tender-team/#record).
+
 ## Is a team better than one agent?
 
 Often it is not, so I measured it: 42 questions from 7 real tenders, one made-up company with traps in its files (an old register extract, an average that is a bit too low, an expired certificate). "Wrong yes" is the dangerous mistake.
@@ -68,18 +80,28 @@ What this does not show: these are single runs, so one or two answers more or le
 
 Run it yourself with `uv run --env-file .env python -m evals.run team no-critic single`.
 
-## Use the tender search in Claude
+## Use it from Claude Code
 
-The search is also an MCP server and needs no key:
+The running app is also an MCP server. Claude Code and the web page work on the same tenders:
 
 ```sh
-claude mcp add tenders -- uv run --directory /path/to/tender-team python -m team.mcp_server
+claude mcp add --transport http tenders http://127.0.0.1:8000/mcp
 ```
+
+Then ask, for example:
+
+- "Find open tenders for mobile apps and check the best one."
+- "Which problems are the most urgent? Write the papers for them."
+- "Here is our new insurance as a PDF. Add it and check that point again."
+- "We won the tender in Leipzig. Save it and show me our win rate."
+
+It has 11 tools: search, read, check, show a check, open problems, write a paper, check again, save a result, track record, and your company files. **There is no tool to approve a decision.** Only a person can do that, on the web page. Searching and reading need no key.
 
 ## Limits
 
 - It reads the official notice, not the buyer's PDF files. Some buyers put their requirements only there. Then the answer is "unknown" and you get the link.
 - Tested with German IT tenders. Other EU countries use the same database, but nobody has checked how well it works there.
+- A photo or scan is only as good as the AI model that reads it. Compare the numbers, because the agents trust them.
 - There is no login. It is made for one person on one computer, so do not put it on the internet.
 - It is not legal advice. Read the tender yourself before you bid.
 
@@ -91,6 +113,6 @@ uv run pytest && npm --prefix web test
 
 The tests need no key and no internet.
 
-The web page with the recording is the content of `web/dist` on the branch `gh-pages`.
+The public web page is the content of `web/dist` on the branch `gh-pages`.
 
 Tender data: © European Union, [TED](https://ted.europa.eu). The company "Muster Digital GmbH" is made up. Code: [MIT](LICENSE).

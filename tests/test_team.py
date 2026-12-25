@@ -1,22 +1,33 @@
 """No test here needs the internet or a key. The models are replaced by written answers."""
 
+import asyncio
+import io
 import json
 import pathlib
+import zipfile
 
 import httpx
+import openpyxl
+import pypdf
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 from mcp import Client
 
 from evals.answers import ANSWERS
-from team import agents, app, mcp_server, ted
+from team import agents, app, company, desk, mcp_server, ted
 from team.agents import Finding, Page, Proof, Requirement, Requirements, Review
-from team.company import Company
+from team.company import SAMPLE, Company
 
 HERE = pathlib.Path(__file__).parent
 NOTICES = HERE.parent / "evals" / "notices"
 GOOD = Proof(file="versicherung.md", quote="Sachschäden 5.000.000 Euro zweifach")
+
+
+@pytest.fixture(autouse=True)
+def example_company(monkeypatch, tmp_path):
+    """The tests never read or change your own files."""
+    monkeypatch.setattr(company, "OWN", tmp_path / "my-company")
 
 
 def notice(number="893285-2026"):
@@ -57,15 +68,10 @@ async def test_corrected_tenders_show_up_once(monkeypatch):
     assert [h.number for h in await ted.search("KI")] == ["3-2026", "2-2026"]
 
 
-async def test_the_mcp_server_offers_both_tools():
-    async with Client(mcp_server.server) as client:
-        assert {t.name for t in (await client.list_tools()).tools} == {"search_tenders", "read_tender"}
-
-
 # ------------------------------------------------------------------ the company's files
 
 def test_quotes_are_compared_fairly_but_exactly():
-    c = Company()
+    c = Company(SAMPLE)
     assert c.has("versicherung.md", GOOD.quote)  # the file has a table with | between the words
     assert not c.has("versicherung.md", "Sachschäden 6.000.000 Euro zweifach")
     assert not c.has("umsatz.md", GOOD.quote)
@@ -73,7 +79,7 @@ def test_quotes_are_compared_fairly_but_exactly():
 
 
 def test_reading_stays_inside_the_folder():
-    assert "There is no file" in Company().read("../pyproject.toml")
+    assert "There is no file" in Company(SAMPLE).read("../pyproject.toml")
 
 
 def test_a_big_folder_gets_tools_with_a_limit(tmp_path):
@@ -82,6 +88,52 @@ def test_a_big_folder_gets_tools_with_a_limit(tmp_path):
     assert "x" * 100 not in text
     assert "Umsatz 5" in search("Umsatz")
     assert read("a.md").startswith("No more lookups")
+
+
+def test_word_excel_and_text_files_become_text():
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    cell = "<w:tc><w:p><w:r><w:t>{}</w:t></w:r></w:p></w:tc>"
+    word = io.BytesIO()
+    with zipfile.ZipFile(word, "w") as z:
+        z.writestr("word/document.xml", f"<w:document {w}><w:body><w:p><w:r><w:t>Police </w:t></w:r><w:r><w:t>2026</w:t></w:r></w:p><w:tbl><w:tr>"
+                   + cell.format("Sachschäden") + cell.format("5.000.000 Euro") + "</w:tr></w:tbl></w:body></w:document>")
+    assert company.to_text("a.docx", word.getvalue()) == "Police 2026\n| Sachschäden | 5.000.000 Euro |"
+    book, excel = openpyxl.Workbook(), io.BytesIO()
+    book.active.append(["Umsatz 2025", 812000.0])
+    book.save(excel)
+    assert company.to_text("a.xlsx", excel.getvalue()) == "## Sheet\n| Umsatz 2025 | 812000 |"
+    assert company.to_text("a.txt", "Größe".encode("cp1252")) == "Größe"
+
+
+def test_word_files_made_to_fill_the_memory_are_refused(monkeypatch):
+    def word(xml: str) -> bytes:
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr("word/document.xml", xml)
+        return out.getvalue()
+    with pytest.raises(ValueError, match="DTDForbidden"):
+        company.to_text("a.docx", word('<!DOCTYPE d [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;">]><d>&b;</d>'))
+    monkeypatch.setattr(company, "UNPACKED", 10)
+    with pytest.raises(ValueError, match="too big"):
+        company.to_text("a.docx", word("<d>" + " " * 20 + "</d>"))
+
+
+def test_scans_are_noticed_and_broken_files_explained():
+    empty, out = pypdf.PdfWriter(), io.BytesIO()
+    empty.add_blank_page(200, 200)
+    empty.write(out)
+    assert company.to_text("scan.pdf", out.getvalue()) == "" == company.to_text("photo.JPG", b"...")
+    for name in ("a.pdf", "a.docx", "a.xlsx"):
+        with pytest.raises(ValueError, match="damaged"):
+            company.to_text(name, b"not real")
+    with pytest.raises(ValueError, match="only PDF"):
+        company.to_text("a.exe", b"")
+
+
+def test_numbers_that_no_document_knows_are_found():
+    sources = ["Deckung 2.000.000 Euro, bis 31.12.2027", "Frist 2027-01-26"]
+    text = "1. Bitte bis 26.01.2027, besser 15.01.2027: 2.000.000,00 Euro statt 3.000.000 Euro. 15.01.2027!"
+    assert agents.strange_numbers(text, sources) == ["15.01.2027", "3.000.000"]
 
 
 def test_every_question_of_the_eval_points_to_a_real_text():
@@ -228,8 +280,19 @@ async def web(script, monkeypatch, tmp_path):
         return ted.Notice(**notice(number))
 
     monkeypatch.setattr(ted, "read", read)
-    async with app.lifespan(app.app), httpx.AsyncClient(transport=httpx.ASGITransport(app.app), base_url="http://localhost") as client:
+    up, down = asyncio.Event(), asyncio.Event()
+
+    async def serve():  # start and stop must happen in the same task
+        async with app.lifespan(app.app):
+            up.set()
+            await down.wait()
+
+    server = asyncio.create_task(serve())
+    await up.wait()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app.app), base_url="http://localhost:8000") as client:
         yield client
+    down.set()
+    await server
 
 
 async def events(web, run_id, answer=None):
@@ -242,9 +305,9 @@ async def test_a_run_in_the_browser(web):
     first = await events(web, run_id)
     assert first[-1]["waiting"] is True and {"talk", "finding", "state", "cost", "agent"} <= {e["type"] for e in first}
     again = await events(web, run_id)  # opening it again costs nothing
-    assert [e["type"] for e in again] == ["company", "state", "cost", "end"]
+    assert [e["type"] for e in again] == ["company", "state", "after", "cost", "end"]
     assert (await events(web, run_id, {"approve": True}))[-1]["waiting"] is False
-    assert (await web.get("/api/runs")).json()[0]["approved"] is True
+    assert (await web.get("/api/record")).json()["tenders"][0]["approved"] is True
 
 
 async def test_other_websites_and_strange_ids_are_refused(web):
@@ -257,3 +320,123 @@ async def test_other_websites_and_strange_ids_are_refused(web):
 async def test_without_a_key_the_page_says_what_to_do(web, monkeypatch):
     monkeypatch.delenv("GOOGLE_API_KEY")
     assert "key" in (await events(web, "893285-2026-0a0a0a0a"))[-1]["text"]
+
+
+# ------------------------------------------------------------------ after the check: problems, results, numbers, Claude Code
+
+GAP = {"verdict": "not_met", "fix": "Ask the insurer"}
+
+
+async def checked(web, script, **found):
+    """One finished check whose only requirement has this answer."""
+    script[0]["checker"] = [finding(**found)]
+    run_id = (await web.post("/api/runs", json={"tender": "893285-2026"})).json()["id"]
+    await events(web, run_id)
+    return run_id
+
+
+async def record(web):
+    return (await web.get("/api/record")).json()
+
+
+async def test_a_problem_is_solved_after_the_approval(web, script):
+    run_id = await checked(web, script, **GAP)
+    [problem] = (await record(web))["problems"]
+    assert (problem["req"], problem["fix"], problem["drafted"]) == ("R1", "Ask the insurer", False)
+    script[0]["fixer"] = [agents.Draft(work="", kind="email", to="The insurer", title="Deckung", text="Bitte 7.000.000 Euro")]
+    made = await web.post(f"/api/runs/{run_id}/draft/R1")
+    assert json.loads(made.text.splitlines()[-2])["draft"]["check"] == ["7.000.000"]  # nobody told the agent this number
+    await events(web, run_id, {"approve": True})
+    script[0]["checker"] = [finding()]
+    again = await events(web, run_id, {"notes": {"R1": "The new policy is here"}})
+    assert again[-1]["waiting"] is True and next(e for e in again if e["type"] == "after")["drafts"]["R1"]["to"] == "The insurer"
+    now = await record(web)
+    assert now["problems"] == [] and now["tenders"][0]["answer"] == "yes" and now["tenders"][0]["approved"] is False
+    assert [x["what"] for x in now["log"]] == ["looked again", "approved", "draft", "checked"]
+    assert now["log"][0]["text"] == "A: not met, now met" and now["log"][2]["text"] == "Deckung"
+    await events(web, run_id, {"approve": True})
+    numbers = (await record(web))["numbers"]
+    assert (numbers["solved"], numbers["answers_seen"], numbers["changed_by_you"]) == (1, 1, 0)  # solved, so the first answer was not wrong
+
+
+async def test_results_need_an_approval_and_close_the_check(web, script):
+    run_id = await checked(web, script)
+    url = f"/api/runs/{run_id}/result"
+    refused = await web.post(url, json={"result": "won"})
+    assert refused.status_code == 422 and "approve" in refused.json()["detail"]
+    await events(web, run_id, {"approve": True})
+    assert (await web.post(url, json={"result": "won"})).status_code == 200
+    assert "closed" in (await events(web, run_id, {"notes": {"R1": "x"}}))[-1]["text"]
+    assert "no checked requirement" in (await events(web, run_id, {"notes": {"R9": "x"}}))[-1]["text"]
+    numbers = (await record(web))["numbers"]
+    assert (numbers["checked"], numbers["sent"], numbers["win_rate"], numbers["changed_by_you"]) == (1, 1, 1.0, 0)
+
+
+async def test_the_numbers_count_each_tender_once_and_who_was_right(web, script):
+    first = await checked(web, script, **GAP)
+    await events(web, first, {"verdicts": {"R1": "met"}})
+    await events(web, first, {"approve": True})
+    await web.post(f"/api/runs/{first}/result", json={"result": "lost"})
+    await checked(web, script)  # the same tender again: the check with a result counts
+    now = await record(web)
+    n = now["numbers"]
+    assert [t["id"] for t in now["tenders"]] == [first] and (n["checked"], n["lost"], n["win_rate"]) == (1, 1, 0.0)
+    assert (n["answers_seen"], n["changed_by_you"], n["solved"], n["gaps"]) == (1, 1, 0, [])
+    assert n["usd"] == pytest.approx(0.09)  # but the money of both checks was spent
+
+
+def test_what_stops_the_company_and_how_often_the_team_corrected_itself():
+    talk = [{"by": "checker", "verdict": "met"}, {"by": "critic"}, {"by": "checker", "verdict": "not_met"}, {"by": "critic"}]
+    t = {"id": "x", "notice": notice(), "result": "open", "approved": None, "drafts": {}, "decision": {"answer": "no", "stop": ["R1"], "fix": [], "look": []},
+         "requirements": [{"id": "R1", "kind": "Insurance", "lot": notice()["lots"][0]["id"], "title": "A"}],
+         "findings": {"R1": {"verdict": "not_met", "talk": talk, "reason": "", "fix": ""}}}
+    n = desk.numbers([t], "2026-12-25")
+    assert [(g["kind"], len(g["tenders"])) for g in n["gaps"]] == [("Insurance", 1)] and n["changed_by_team"] == 1 and n["win_rate"] is None
+    assert desk.problems([t], "2026-12-25") == []  # nothing to solve when the answer is no
+
+
+async def test_own_files_replace_the_example_company(web, script):
+    assert (await web.get("/api/company")).json()["own"] is False
+    added = await web.put("/api/company/Umsatz%202025.txt", content=b"Umsatz 2025: 812.000 Euro")
+    assert added.json() == {"name": "Umsatz 2025.md", "text": "Umsatz 2025: 812.000 Euro", "scan": False}
+    now = (await web.get("/api/company")).json()
+    assert now == {"own": True, "files": {"Umsatz 2025.md": "Umsatz 2025: 812.000 Euro"}}
+    assert (await web.put("/api/company/a.exe", content=b"x")).status_code == 422
+    assert company._path("..\\../../etc/passwd").parent == company.OWN and company._path("../x.pdf").name == "x.md"
+    script[0]["scribe"] = [agents.Copy(text="Deckung 3.000.000 Euro")]
+    assert (await web.put("/api/company/police.jpg", content=b"photo")).json()["scan"] is True
+    assert set((await web.delete("/api/company/Umsatz 2025.md")).json()["files"]) == {"police.md"}
+
+
+async def test_claude_code_can_do_everything_except_approve(web, script):
+    script[0]["checker"] = [finding(**GAP)]
+    async with Client(mcp_server.build(app.app.state.desk)) as claude:
+        names = {t.name for t in (await claude.list_tools()).tools}
+        assert "check_tender" in names and not any("approve" in n for n in names)
+
+        async def use(tool, **values):
+            got = await claude.call_tool(tool, values)
+            return got.is_error, got.structured_content or got.content[0].text
+
+        _, made = await use("check_tender", number="893285-2026")
+        assert made["decision"] == "only_if" and made["requirements"][0]["proofs"][0]["quote"] == GOOD.quote and made["page"].endswith(made["run"])
+        failed, why = await use("set_result", run=made["run"], result="won")
+        assert failed and "A person has to approve" in why
+        failed, why = await use("show_check", run="nope")
+        assert failed and "no finished check" in why
+        script[0]["checker"] = [finding()]
+        _, again = await use("check_again", run=made["run"], requirement="R1", what_changed="New policy")
+        assert again["decision"] == "yes" and again["approved"] is False
+        await use("add_company_file", name="Police", text="Deckung 2.000.000 Euro")
+        await use("add_company_file", name="Police.md", text="Deckung 3.000.000 Euro")  # the new version replaces the old one
+        assert (await use("company_files"))[1]["files"] == {"Police.md": "Deckung 3.000.000 Euro"}
+    now = await record(web)
+    assert [(x["who"], x["what"]) for x in now["log"]] == [("Claude Code", w) for w in ("file", "file", "looked again", "checked")]
+
+
+async def test_claude_code_reaches_the_server_and_websites_do_not(web):
+    call = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "company_files", "arguments": {}}}
+    accept = {"accept": "application/json, text/event-stream"}
+    assert "Muster Digital" in (await web.post("/mcp", json=call, headers=accept)).text
+    assert (await web.post("/mcp", json=call, headers={**accept, "sec-fetch-site": "cross-site"})).status_code == 403
+    assert (await web.post("/mcp", json=call, headers={**accept, "origin": "https://evil.example"})).status_code == 403

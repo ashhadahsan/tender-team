@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from evals.answers import ANSWERS
 from evals.messy import build
 from team import agents
-from team.company import Company
+from team.company import SAMPLE, Company
 
 HERE = pathlib.Path(__file__).parent
 TODAY = "2026-12-25"
@@ -148,5 +148,5 @@ async def main(names: list[str], company: Company, folder_name: str) -> None:
 
 messy = "--messy" in sys.argv
 with tempfile.TemporaryDirectory() as tmp:
-    files_ = Company(build(pathlib.Path(tmp) / "company")) if messy else Company()
+    files_ = Company(build(pathlib.Path(tmp) / "company")) if messy else Company(SAMPLE)
     asyncio.run(main([a for a in sys.argv[1:] if a != "--messy"] or ["team", "single"], files_, "messy" if messy else "tidy"))

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { blocks, pieces } from "./marks.ts";
 import { Button, Sign, WORDS, result, sayWho } from "./parts.tsx";
-import type { Requirement, Run, Verdict } from "./run.ts";
+import type { Draft, Requirement, Run, Verdict } from "./run.ts";
 
 export type Answer = { approve?: boolean; notes?: Record<string, string>; verdicts?: Record<string, Verdict> };
 
@@ -49,7 +49,27 @@ function CompanyFile({ run, file, quotes }: { run: Run; file: string; quotes: st
   );
 }
 
-export function Evidence({ run, need, canAnswer, onAnswer }: { run: Run; need: Requirement; canAnswer: "yes" | "busy" | "recording"; onAnswer: (a: Answer) => void }) {
+/** The paper that can solve the problem. The person fills the gaps, signs it and sends it. */
+function Paper({ draft }: { draft: Draft }) {
+  const [copied, setCopied] = useState(false);
+  if (draft.kind === "none") return <p className="max-w-[65ch]"><strong>No paper can solve this.</strong> {draft.text}</p>;
+  const copy = () => navigator.clipboard.writeText(draft.kind === "email" ? `${draft.title}\n\n${draft.text}` : draft.text).then(() => setCopied(true), () => {});
+  return (
+    <div className="space-y-3">
+      <p>{draft.kind === "email" ? "An email" : "A statement"} for: <strong>{draft.to}</strong></p>
+      <div lang="de" className={`${paper} max-h-96 whitespace-pre-line`} tabIndex={0}>
+        <p className="mb-3 font-semibold">{draft.title}</p>
+        {draft.text.split(/(\[[^\]]+\])/).map((p, i) => (i % 2 ? <strong key={i} className="font-semibold text-pencil">{p}</strong> : p))}
+      </div>
+      {!!draft.check.length && <p className="text-pencil">This is in none of your files, please check it: {draft.check.join(", ")}</p>}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2"><Button onClick={() => void copy()}>{copied ? "Copied" : "Copy the text"}</Button><span className="text-sm text-soft">{draft.kind === "email" ? "Read it before you send it." : "Only sign it if every word is true."} The agents send nothing.</span></div>
+    </div>
+  );
+}
+
+export function Evidence({ run, need, canAnswer, onAnswer, onDraft }: {
+  run: Run; need: Requirement; canAnswer: "yes" | "busy" | "recording"; onAnswer: (a: Answer) => void; onDraft?: (req: string) => void;
+}) {
   const [note, setNote] = useState("");
   const finding = run.findings[need.id];
   const work = run.working[need.id];
@@ -68,6 +88,16 @@ export function Evidence({ run, need, canAnswer, onAnswer }: { run: Run; need: R
           <p className="max-w-[65ch]"><strong className={say.tone}>{say.word}.</strong> {shown.reason}</p>
           {shown.fix && <p className="mt-2 max-w-[65ch]"><strong>What you can do:</strong> {shown.fix}</p>}
         </div>
+      )}
+      {shown && run.result === "open" && (shown.verdict !== "met" || !shown.settled) && (onDraft || run.drafts[need.id]) && (
+        <section className="space-y-3 border-l-4 border-stamp pl-4">
+          <h4 className="font-bold">Solve it</h4>
+          {run.drafts[need.id] && <Paper draft={run.drafts[need.id]!} />}
+          {onDraft && <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button look={run.drafts[need.id] ? "plain" : "stamp"} disabled={canAnswer !== "yes"} onClick={() => onDraft(need.id)}>{run.drafts[need.id] ? "Write it again" : "Write the paper for it"}</Button>
+            {!run.drafts[need.id] && <span className="max-w-[40ch] text-sm text-soft">An agent writes the statement or the email that helps most, only with facts from your files.</span>}
+          </div>}
+        </section>
       )}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
         <TenderText run={run} need={need} />
@@ -88,13 +118,13 @@ export function Evidence({ run, need, canAnswer, onAnswer }: { run: Run; need: R
         </section>
       )}
       {work && <p className="flex items-center gap-3 text-soft"><span className="busy" />The {work.agent} {work.text}</p>}
-      {shown && !run.approved && (
+      {shown && run.result === "open" && !(canAnswer === "recording" && run.approved) && (
         <form className="border-t border-line pt-4" onSubmit={(e) => { e.preventDefault(); onAnswer({ notes: { [need.id]: note } }); setNote(""); }}>
-          <label className="font-semibold" htmlFor={`note-${need.id}`}>You see it differently?</label>
+          <label className="font-semibold" htmlFor={`note-${need.id}`}>{shown.verdict === "met" && shown.settled ? "You see it differently?" : "Solved, or you see it differently?"}</label>
           {canAnswer === "recording" ? <p className="mt-1 text-soft">This is a recording. In your own run you can send an answer back with a note, or change it.</p> : (
             <>
               <textarea id={`note-${need.id}`} rows={2} value={note} onChange={(e) => setNote(e.target.value)} disabled={canAnswer === "busy"}
-                placeholder="For example: the insurer confirmed 3 million yesterday"
+                placeholder="For example: the insurer confirmed 3 million yesterday, the letter is in the files"
                 className="mt-2 w-full rounded-md border border-ink/35 bg-sheet px-3 py-2 placeholder:text-soft" />
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Button type="submit" disabled={canAnswer === "busy" || !note.trim()}>Check again with this note</Button>

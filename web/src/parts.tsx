@@ -1,8 +1,23 @@
 // The small parts that more than one screen uses.
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import type { Finding, Turn, Verdict } from "./run.ts";
+import type { Finding, Result, Turn, Verdict } from "./run.ts";
 
 export const WORDS: Record<Verdict, string> = { met: "Met", not_met: "Not met", missing: "No proof" };
+
+export const RESULTS: Record<Result, string> = { open: "Not sent yet", submitted: "Offer sent", won: "Won", lost: "Lost", skipped: "No offer" };
+export const DECISIONS = { yes: "Bid", no: "Do not bid", only_if: "Bid if solved", unknown: "Not clear" };
+export const field = "min-h-12 w-full rounded-md border border-ink/35 bg-sheet px-3 py-2 placeholder:text-soft";
+export const why = (e: unknown) => (e instanceof TypeError ? "The server does not answer. Is it running?" : e instanceof Error ? e.message : String(e));
+export const daysLeft = (iso: string) => Math.ceil((Date.parse(iso.slice(0, 10)) - Date.now()) / 86_400_000);
+export const left = (iso: string) => { const d = daysLeft(iso); return !iso ? "No deadline known" : d < 0 ? "Over" : d === 0 ? "Today" : d === 1 ? "1 day left" : `${d} days left`; };
+
+/** What became of a tender. It can be changed later, because people click the wrong thing. */
+export const ResultPicker = ({ value, label, onChange }: { value: Result; label: string; onChange: (r: Result) => void }) => (
+  <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as Result)}
+    className={`min-h-11 rounded-md border bg-sheet px-2 py-1.5 font-semibold ${value === "won" ? "border-good text-good" : value === "open" ? "border-ink/35 text-soft" : "border-ink/35"}`}>
+    {(Object.keys(RESULTS) as Result[]).map((r) => <option key={r} value={r}>{RESULTS[r]}</option>)}
+  </select>
+);
 
 /** What a person needs to know about a checked requirement, in one or two words. */
 export function result(f: Finding): { word: string; tone: string } {
